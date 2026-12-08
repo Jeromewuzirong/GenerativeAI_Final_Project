@@ -178,7 +178,7 @@ The same 43 explanations, with gpt-4o in place of gpt-4o-mini:
 - **No false credit at all** with gpt-4o, so a player cannot win by luck or by gaming the judge on this set.
 - **The two remaining misses point at the data, not the judge:**
   - judge_v2: "…the postmark shows her where he is" did not get fact 3 of blank-postcard, "The postmark *and the picture* tell her where he is", because the picture is not mentioned. But the solution itself only says "the postmark tells her where he is": the key fact is wider than the solution. To fix in `data/puzzles.json`.
-  - judge_v4: "She wrote the song herself… her brother took the only copy" did not get fact 2 (never released, only copy vanished with him). Both models refuse it, reading the fact as being about *his* song. This is one of the new, not yet reviewed labels.
+  - judge_v4: "She wrote the song herself… her brother took the only copy" did not get fact 2 (never released, only copy vanished with him). Both models refuse it, reading the fact as being about *his* song.
 - **Cost.** Tokens are almost the same as on mini; the difference is the price per token, which for gpt-4o is roughly 15 times that of gpt-4o-mini (OpenAI list prices at the time of writing). The judge runs once per game, while the host runs on every question, so a strong judge adds little to the cost of a game.
 - **Conclusion:** use the cheap model for the host (many calls) and the strong model for the judge (one call): a simple fixed router. judge_v2 is as accurate as judge_v4 on gpt-4o and 27% cheaper, so it remains the prompt.
 

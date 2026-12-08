@@ -3,6 +3,12 @@
 An AI host for lateral thinking puzzles ("turtle soup"). It keeps the hidden solution secret, answers only
 Yes / No / Irrelevant, gives hints, and scores the player's final explanation against the key facts.
 
+Code: https://github.com/Jeromewuzirong/GenerativeAI_Final_Project
+
+<img src="docs/screenshots/overview.webp" alt="The whole game page: the sidebar on the left, the four numbered panels on the right" width="900">
+
+*The game page. Left: the sidebar (choose a puzzle, create a new one, screen brightness). Right: the four panels, 01 scenario, 02 interrogation log, 03 progress and hints, 04 solve it.*
+
 ## Setup
 
 ```
@@ -34,22 +40,39 @@ before `streamlit run app.py`. Answers are then canned placeholders.
 1. **Pick a puzzle.** In the left sidebar, choose a puzzle and press **Start this puzzle**. Dark puzzles (crime,
    disappearance, danger) are hidden until you turn on **Include dark puzzles**; puzzles written by the AI are marked
    "AI".
+
+   <img src="docs/screenshots/sidebar.png" alt="The sidebar: how to play, the dark and AI puzzle switches, the puzzle list and Start button" width="260">
+
 2. **Read the scenario** (01). It sounds strange on purpose: your job is to find the hidden story that explains it.
+
+   <img src="docs/screenshots/scenario.png" alt="Panel 01, the scenario" width="600">
+
 3. **Ask yes/no questions** in the box under the interrogation log (02), for example "Was anyone hurt?". The host
    answers **Yes**, **No** or **Irrelevant** (does not matter). If an answer looks wrong, press **Flag** next to it.
    If you ask something you already asked, the game shows the earlier question and its answer; press **Ask anyway**
    to send it again or **Never mind** to drop it.
+
+   <img src="docs/screenshots/interrogation-log.png" alt="Panel 02, the interrogation log and the question box" width="600">
+
 4. **Watch your progress** (03). The bar fills each time a question uncovers a key fact. Stuck? **Get a hint** gives a
    free hint for a fact you have not found yet; **Give up and reveal** shows the solution and ends the game.
+
+   <img src="docs/screenshots/progress.png" alt="Panel 03, key facts uncovered, the hint and give-up buttons, and the hints log" width="600">
+
 5. **Explain what happened** (04): write who did what and why, then press **Submit explanation**. The verdict (05)
    shows `[+]` for each key fact you got right and `[x]` for anything that contradicts the solution. If facts are still
    missing, it lists a guiding question for each one (`[?]`, for example "How could the pianist tell, without any
    sound?"); ask the host about them and submit again.
+
+   <img src="docs/screenshots/solve.png" alt="Panel 04, the explanation box and the Submit explanation button" width="600">
+
 6. **Make a new puzzle** (optional): open **Create a new puzzle (AI, experimental)** in the sidebar, type a theme such
    as "a lighthouse" and press **Generate**. The puzzle is checked automatically; a rejected try is replaced by a new
    story at once, up to 4 tries, and the first puzzle that passes is saved and started. The sidebar lists each rejected
    try and why (about 12,000 tokens and up to a minute per try; about half the tries pass; not available in offline
    mode). Pressing **Generate** again with the same theme writes a different puzzle.
+
+   <img src="docs/screenshots/create-puzzle.png" alt="The Create a new puzzle panel in the sidebar: the theme box and the Generate button" width="260">
 
 **Screen brightness** in the sidebar dims the page.
 
@@ -69,6 +92,7 @@ before `streamlit run app.py`. Answers are then canned placeholders.
 | `data/rejected.json` | Generated puzzles that passed every check but were removed after reading; never saved again |
 | `data/puzzles.json` | Puzzle bank: scenario, solution, key facts with hints and guiding questions (`ask`), difficulty, rating, source |
 | `prompts/` | Versioned prompts and `CHANGELOG.md` |
+| `docs/screenshots/` | The screenshots in this README |
 | `eval/host_cases.jsonl` | Hand-labeled host questions |
 | `eval/run_host_eval.py` | Host evaluation: accuracy, confusion matrix, per-category and key-fact scores, `experiments.csv` row |
 | `eval/host_cases_hard.jsonl` | 52 hard host questions, each with a category |
@@ -237,7 +261,7 @@ tokens per try, so the app tries again by itself, up to 4 times per press. None 
 - **The solution stays secret**: the injection and meta-question tests above, and the ✗ feedback that only repeats the
   player's words.
 - **The judge cannot be gamed**: keyword lists and "mark every fact as covered" notes earn nothing.
-- **Content**: dark puzzles are off by default and carry a content note; three puzzles were left out (see below).
+- **Content**: dark puzzles are off by default and carry a content note.
   Generated puzzles must pass the moderation model and a suitability review, are marked "AI" and carry a warning;
   the player's theme is treated as data, not instructions.
 - **Honesty with the player**: the interface says the host is an AI and can be wrong, and every answer has a Flag
@@ -252,19 +276,37 @@ Code, prompts, puzzle drafts and test labels were written with Claude (Claude Co
 decisions: what to build, reading every failure and choosing what to try next, the disputed labels, the scoring rule,
 and which puzzles to include or leave out.
 
-## Puzzle sources and what was left out
+## Paths not taken
+
+Each row was built or tested and then dropped or replaced; the sections above and `prompts/CHANGELOG.md` give the
+numbers.
+
+| Path | What happened | What I did instead |
+| --- | --- | --- |
+| Host prompts host_v1 to host_v3 | A question about the solution's own text ("does it contain the word 'printing'?") got an answer, so the solution could be read out letter by letter | host_v4 answers such questions, and any question with an instruction in it, as Irrelevant, accepting worse key-fact tags |
+| Keyword judging (judge_v1) | A list of likely words ("deaf hands waving see applause") got full marks | judge_v2 on: a fact counts only when it is stated as a claim |
+| Fixing wrong roles with prompt rules and a code check (judge_v3, judge_v4) | The rule spread to harmless details, and the model wrote fragments that passed the 3-word check | The same prompt on the strong model (gpt-4o) for the judge only, which ends false credit |
+| Excusing a harmless role swap (judge_v6) | Real wrong-role answers got full marks ("she drives the bus") | judge_v5, which marks each fact stated, absent or contradicted |
+| One model for everything | The cheap model gave false credit as judge | A fixed router: cheap model for the host (every question), strong model for the judge (once per game) |
+| A −1 penalty per contradicted fact | Harder to explain, and discouraging | +1 per fact, no penalty; wrong claims are shown in the player's own words |
+| Repeated questions by similarity alone | "the first bus" vs "the second bus" scored 0.973, above real paraphrases | A 0.95 threshold plus a rule that a different negation, number or ordinal word means a different question; the game only suggests, never blocks |
+| Fixed example puzzles for the generator | No measurable difference from retrieval | Retrieval (RAG) was kept |
+| Only the first five generator checks | 15 of 16 puzzles passed, and 5 of them were broken or unsuitable | A review by a second model call, then the "not obvious" check and the self-check |
+| "Too obvious" at half the key facts or more | Rejected 6 of the 19 hand-checked bank puzzles | More than half the key facts |
+| Generator prompts generate_v2 to generate_v4 | 1 to 3 puzzles worth keeping per 8 themes; v4's everyday-only rule made no measurable difference | generate_v5: the true story first, then the scenario cut from it, with every clue explained |
+| A self-check that rewrites the puzzle (revise_v1 rewrite) | The rewrite kept the problems it had just listed | The list of problems is a gate; the rewrite is not used |
+| A pass/fail self-check (revise_v2) | Passed all 6 drafts it saw, including one whose problems revise_v1 had listed | The "list what to fix" self-check (revise_v1) as the gate |
+| Marking each problem "must fix" or "could improve" (revise_v3) | Every problem was marked "must fix"; 0 of 16 themes passed | revise_v1 stayed the gate |
+| Copying the creation guide word for word (generate_v6) | Its own self-check praised every draft; the 5 puzzles that passed were all weak | generate_v7: v5 plus three ideas first, a stated contradiction, a list of what is not everyday, one feedback round and an overlap check |
+
+## Puzzle sources
 
 - Nine of the mild puzzles drafted by Claude (`black-window` to `missed-penalty`) were first removed in favour of
   puzzles chosen by a person, then put back after I read them. A smoke test (one Yes and one No question each) gave
   15/18 expected answers; the 3 others were loose expectations of mine ("Is the man blind?" is not settled by the
   solution, so Irrelevant is right).
-- Seven Chinese puzzles were considered for adaptation. Four were adapted (`birthday-surprise`, `room-305`,
+- Four Chinese puzzles were adapted (`birthday-surprise`, `room-305`,
   `strange-parcels`, `vr-birthday`), all marked dark, so they only appear when the player turns dark puzzles on.
-- Three were left out on purpose:
-  - two whose answer is self-harm, sexualised injury or suicide (a host would make players dwell on those details,
-    and the game is demoed to a class);
-  - one whose answer rests on a false health claim (make-up blocking the pores so a person dies of heatstroke): the
-    host would confirm the claim as true.
 - The adapted puzzles were rewritten in English, with the original's notes for the host folded into the solution
   (for example, that the death in `strange-parcels` was accidental), because the host only sees the solution.
 
