@@ -1,0 +1,703 @@
+[
+  {
+    "id": "silent-concert",
+    "title": "The Silent Concert",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A pianist plays the last note of a concert. The hall stays completely silent. Nobody claps, yet the pianist smiles, deeply moved, and bows.",
+    "solution": "The concert was for a Deaf audience. Instead of clapping, they applauded the Deaf way: raising their hands and waving them in the air. The hall was silent, but the pianist could see a sea of waving hands.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The audience was Deaf.",
+        "hint": "Think about who was sitting in the hall.",
+        "ask": "Who was in the audience?"
+      },
+      {
+        "id": 2,
+        "fact": "They applauded by waving their hands in the air instead of clapping.",
+        "hint": "Applause does not have to make a sound.",
+        "ask": "How did the audience show the pianist they loved it?"
+      },
+      {
+        "id": 3,
+        "fact": "The pianist could see the applause even though there was no sound.",
+        "hint": "The pianist was looking at the audience, not listening.",
+        "ask": "How could the pianist tell, without any sound?"
+      }
+    ]
+  },
+  {
+    "id": "late-bus",
+    "title": "The Late Bus",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every weekday, a woman reaches the bus stop just as her bus pulls away. She could easily catch it, but she lets it go on purpose and happily waits ten minutes for the next one.",
+    "solution": "The next bus is driven by her husband. They work opposite shifts and barely see each other during the week, so the ride to work on his bus is their only time together on weekdays.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The driver of the next bus is her husband.",
+        "hint": "What is different about the second bus is not the route.",
+        "ask": "What is special about the next bus?"
+      },
+      {
+        "id": 2,
+        "fact": "Their work schedules barely overlap, so they rarely see each other on weekdays.",
+        "hint": "Think about when two busy people get to meet.",
+        "ask": "Why does she not see this person much otherwise?"
+      },
+      {
+        "id": 3,
+        "fact": "The ride is their time together.",
+        "hint": "For her, the trip itself matters more than arriving.",
+        "ask": "Why does she want to be on that bus in particular?"
+      }
+    ]
+  },
+  {
+    "id": "wrong-answer",
+    "title": "Wrong Answer, Full Marks",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A teacher grading exams finds an answer she knows is wrong. She gives the student full marks and writes \"Thank you!\" in the margin.",
+    "solution": "The exam question had a printing error. The student's answer was wrong for the question the teacher meant, but correct for the question as it was actually printed. The student had answered exactly what was asked, and in doing so revealed the mistake to the teacher.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The printed exam question contained an error.",
+        "hint": "Look closely at the exam paper itself.",
+        "ask": "Was something wrong with the exam paper itself?"
+      },
+      {
+        "id": 2,
+        "fact": "The answer was correct for the question as printed.",
+        "hint": "Wrong compared with what?",
+        "ask": "In what sense could the 'wrong' answer be right?"
+      },
+      {
+        "id": 3,
+        "fact": "The teacher was thanking the student for revealing the error.",
+        "hint": "The student taught the teacher something.",
+        "ask": "What is the teacher thanking the student for?"
+      }
+    ]
+  },
+  {
+    "id": "uneaten-dinner",
+    "title": "The Dinner Nobody Eats",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every day, a cook prepares beautiful plates of food that nobody eats. At the end of the day every plate goes in the bin, and the cook considers the day a success.",
+    "solution": "The cook is a food stylist preparing dishes for a cookbook photo shoot. The food is made to look perfect on camera, often brushed with oil or held together in ways that make it inedible. Once the photographs are taken, the job is done.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The food is made to be photographed.",
+        "hint": "The plates have an audience, just not a hungry one.",
+        "ask": "Who or what is the food really prepared for?"
+      },
+      {
+        "id": 2,
+        "fact": "Food prepared for the camera is not meant to be eaten.",
+        "hint": "Looking delicious and being edible are different goals.",
+        "ask": "Why is nobody supposed to eat it?"
+      },
+      {
+        "id": 3,
+        "fact": "The work is a success once the photos are taken.",
+        "hint": "What does the cook actually deliver at the end of the day?",
+        "ask": "What makes the cook's day a success?"
+      }
+    ]
+  },
+  {
+    "id": "unopened-letter",
+    "title": "The Unopened Letter",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A man receives an envelope in the mail. Without opening it, he starts celebrating.",
+    "solution": "He was waiting to hear whether he had been promoted in the army. The envelope was addressed to \"Captain\" followed by his name, a rank he did not hold yet. The new rank on the envelope told him he had been promoted.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "He was waiting for a decision about a promotion.",
+        "hint": "He was expecting news about his career.",
+        "ask": "What news was he waiting for?"
+      },
+      {
+        "id": 2,
+        "fact": "The envelope was addressed to him with a new rank or title.",
+        "hint": "Read the outside of the envelope.",
+        "ask": "What on the outside of the envelope caught his eye?"
+      },
+      {
+        "id": 3,
+        "fact": "The new title itself meant he had been promoted.",
+        "hint": "The answer was written before the letter was even opened.",
+        "ask": "Why did that tell him the answer before opening it?"
+      }
+    ]
+  },
+  {
+    "id": "after-the-gate",
+    "title": "After the Gate Closed",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A man walks onto a plane forty minutes after the boarding gate has closed. Nobody stops him, and the flight leaves exactly on time.",
+    "solution": "He is the pilot. Gate closing times apply to passengers; the flight crew board through a different process and on their own schedule.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The man is the pilot (a member of the flight crew).",
+        "hint": "Not everyone on a plane is a passenger.",
+        "ask": "Who is the man?"
+      },
+      {
+        "id": 2,
+        "fact": "Boarding deadlines apply to passengers, not to the crew.",
+        "hint": "The gate rules were not written for him.",
+        "ask": "Why don't the boarding rules stop him?"
+      }
+    ]
+  },
+  {
+    "id": "blank-postcard",
+    "title": "The Blank Postcard",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every month, a woman receives a postcard from abroad with nothing written on it. Each time, she reads the front, turns it over, and sighs with relief.",
+    "solution": "Her son is travelling around the world and hates writing. Before he left they agreed he would send a blank postcard every month. The picture on the front shows where he is, the postmark confirms the place and the date, and the card itself means \"I am safe.\"",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The sender is her son, who is travelling.",
+        "hint": "Who would send her mail from abroad every month?",
+        "ask": "Who sends the postcards?"
+      },
+      {
+        "id": 2,
+        "fact": "They agreed that a blank card means he is safe.",
+        "hint": "The message was arranged before the first card was sent.",
+        "ask": "What does an empty postcard mean to her?"
+      },
+      {
+        "id": 3,
+        "fact": "The picture on the front or the postmark tells her where he is.",
+        "hint": "A postcard carries information even without writing.",
+        "ask": "What can she learn from the card without any writing?"
+      }
+    ]
+  },
+  {
+    "id": "two-pairs",
+    "title": "Two Pairs, One Size Apart",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A woman buys two pairs of the same shoes, one size apart. She walks out of the shop happy, wearing one shoe from each pair.",
+    "solution": "Her feet are different sizes. She wears the left shoe from one pair and the right shoe from the other. She gives the leftover shoes to a friend whose feet differ the opposite way.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "Her two feet are different sizes.",
+        "hint": "Look at her feet, not the shoes.",
+        "ask": "What is unusual about her feet?"
+      },
+      {
+        "id": 2,
+        "fact": "She wears one shoe from each pair.",
+        "hint": "She combines the pairs.",
+        "ask": "How does she wear the shoes?"
+      },
+      {
+        "id": 3,
+        "fact": "The leftover shoes go to someone with the opposite mismatch.",
+        "hint": "The other two shoes do not go to waste.",
+        "ask": "What happens to the other two shoes?"
+      }
+    ]
+  },
+  {
+    "id": "quiet-gate",
+    "title": "The Quiet Gate",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A man is annoyed for years by a dog that barks at his gate every morning. One week the barking stops, and instead of feeling relieved he calls an ambulance.",
+    "solution": "The dog belongs to his elderly neighbour, who walked it past the gate at the same time every morning. When two mornings passed without barking, he realized the neighbour had not left the house. He called for help, and the neighbour was found at home after a fall.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The dog barked during its owner's daily walk past the gate.",
+        "hint": "Why was the dog at his gate every morning?",
+        "ask": "Why was the dog at his gate every morning?"
+      },
+      {
+        "id": 2,
+        "fact": "No barking meant the owner had not gone out.",
+        "hint": "The silence told him something about the person, not the dog.",
+        "ask": "What did the silence tell him?"
+      },
+      {
+        "id": 3,
+        "fact": "The elderly owner had fallen at home and needed help.",
+        "hint": "Who might need an ambulance?",
+        "ask": "Why did someone need an ambulance?"
+      }
+    ]
+  },
+  {
+    "id": "locked-diary",
+    "title": "The Locked Diary",
+    "difficulty": "hard",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A girl locks her diary every night, but her parents unlock it and read it after she falls asleep. She knows, and she is glad they do.",
+    "solution": "After throat surgery the girl cannot speak for several weeks. The diary is how she tells her parents things she finds hard to say face to face. She locks it so her younger brother cannot read it; only her parents have a key.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The girl temporarily cannot speak.",
+        "hint": "Why might writing be easier than talking for her right now?",
+        "ask": "Why might she prefer writing to talking right now?"
+      },
+      {
+        "id": 2,
+        "fact": "The diary is how she communicates with her parents.",
+        "hint": "The diary is written for readers.",
+        "ask": "What is the diary for?"
+      },
+      {
+        "id": 3,
+        "fact": "The lock keeps someone else out, not her parents.",
+        "hint": "Who is the lock really for?",
+        "ask": "Who is the lock really meant to keep out?"
+      }
+    ]
+  },
+  {
+    "id": "song-on-the-radio",
+    "title": "The Song on the Radio",
+    "difficulty": "hard",
+    "rating": "dark",
+    "source": "original",
+    "scenario": "A woman is driving when a new song comes on the radio. She pulls over, shaking, and calls the police.",
+    "solution": "The song was written by her brother, who disappeared a year ago. He had never released it, and the only recording was on the laptop that vanished with him. Whoever sent the song to the radio station had his laptop, and so was a lead in his disappearance.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The song was written by her missing brother.",
+        "hint": "She recognized the song. How could she, if it was new?",
+        "ask": "How does she know a song that is new?"
+      },
+      {
+        "id": 2,
+        "fact": "The song had never been released; the only copy disappeared with him.",
+        "hint": "Nobody else should have had this recording.",
+        "ask": "Why should nobody else have this song?"
+      },
+      {
+        "id": 3,
+        "fact": "Whoever submitted it must have his belongings, so it is a lead.",
+        "hint": "Ask who sent the song to the station.",
+        "ask": "Why is the song a reason to call the police?"
+      }
+    ]
+  },
+  {
+    "id": "last-selfie",
+    "title": "The Last Selfie",
+    "difficulty": "hard",
+    "rating": "dark",
+    "source": "original",
+    "scenario": "A hiker posts a smiling selfie from a mountain at 3 p.m. A detective looks at it for a few seconds and orders a search for the hiker immediately.",
+    "solution": "The long golden shadows in the photo show it was taken at sunset, not in the afternoon, so it was taken the evening before. Someone else posted an old photo from the hiker's phone to make people believe the hiker was fine and to delay any search.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The light and shadows show the photo was taken at a different time than it was posted.",
+        "hint": "Look at the sky and the shadows in the picture.",
+        "ask": "What in the photo does not match the time it was posted?"
+      },
+      {
+        "id": 2,
+        "fact": "Someone other than the hiker posted it from the hiker's phone.",
+        "hint": "Who had the phone at 3 p.m.?",
+        "ask": "Who posted the photo?"
+      },
+      {
+        "id": 3,
+        "fact": "The post was meant to hide that the hiker was missing.",
+        "hint": "Why would someone want everyone to think the hiker was fine?",
+        "ask": "Why would someone post it?"
+      }
+    ]
+  },
+  {
+    "id": "black-window",
+    "title": "The Black Window",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A café owner paints the big front window of his café black. The next week, more people than ever stop outside, and business goes up.",
+    "solution": "He painted the window with blackboard paint. Every morning he writes a new riddle on it in chalk, and the answer is only written inside, on the counter. People stop to read the riddle, and many come in to find out the answer.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The black paint turned the window into a blackboard.",
+        "hint": "What can you do with a black surface and a piece of chalk?",
+        "ask": "What can a black window be used for?"
+      },
+      {
+        "id": 2,
+        "fact": "He writes something new on it every day that people stop to read.",
+        "hint": "Why would people stop in front of a window they cannot see through?",
+        "ask": "Why do people stop in front of it?"
+      },
+      {
+        "id": 3,
+        "fact": "The answer is only inside, so curious people come in.",
+        "hint": "What makes someone curious enough to walk in?",
+        "ask": "Why do they then come inside?"
+      }
+    ]
+  },
+  {
+    "id": "empty-seat",
+    "title": "The Empty Seat",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every Friday an old man buys two tickets for the same film showing, but he always watches the film alone. The cinema staff know him well and never ask about it.",
+    "solution": "For forty years he went to the cinema every Friday with his wife. She died last year. He still buys her ticket so that the seat next to him stays empty, as if she were there. The staff know his story.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "He used to go to the cinema with his wife, who has died.",
+        "hint": "Who used to sit next to him?",
+        "ask": "Who is the second ticket for?"
+      },
+      {
+        "id": 2,
+        "fact": "The second ticket keeps the seat beside him empty in her memory.",
+        "hint": "What does a ticket buy, even if nobody uses it?",
+        "ask": "Why buy a ticket that nobody uses?"
+      }
+    ]
+  },
+  {
+    "id": "winter-van",
+    "title": "The Ice-Cream Van in Winter",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every evening in the middle of winter, an ice-cream van drives slowly through a quiet neighbourhood playing its tune. It never sells a single ice cream, yet people come out to meet it.",
+    "solution": "In winter the driver uses his van to deliver hot dinners to elderly people who live alone. The familiar tune tells them their meal has arrived, so they can come to the door in time.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "In winter the van delivers hot meals, not ice cream.",
+        "hint": "The van carries something, but not what you think.",
+        "ask": "What does the van carry in winter?"
+      },
+      {
+        "id": 2,
+        "fact": "The meals are for elderly people who live alone.",
+        "hint": "Who in the neighbourhood might need something brought to their door?",
+        "ask": "Who is it for?"
+      },
+      {
+        "id": 3,
+        "fact": "The tune tells them the van has arrived.",
+        "hint": "Why keep playing the music if there is nothing to sell?",
+        "ask": "Why does it still play its tune?"
+      }
+    ]
+  },
+  {
+    "id": "july-snowman",
+    "title": "The July Snowman",
+    "difficulty": "easy",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "In the middle of July, a family builds a snowman in their front garden. None of their neighbours find this strange.",
+    "solution": "The family lives in the southern hemisphere, for example in New Zealand. There, July is the middle of winter, and it had snowed the night before.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "They live in the southern hemisphere.",
+        "hint": "Where in the world are they?",
+        "ask": "Where in the world do they live?"
+      },
+      {
+        "id": 2,
+        "fact": "July is winter there.",
+        "hint": "Is July summer everywhere?",
+        "ask": "What season is July there?"
+      }
+    ]
+  },
+  {
+    "id": "thousand-pound-chair",
+    "title": "The Thousand-Pound Chair",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "In a small second-hand shop, everything costs a few pounds, except one plain wooden chair with a price tag of £1,000. The owner is pleased that nobody has ever bought it.",
+    "solution": "The chair belonged to the owner's grandfather, who started the shop, and she does not want to sell it. But customers kept asking how much it cost. The absurd price tag answers them politely, without her having to explain every time.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The owner does not want to sell the chair.",
+        "hint": "Does she really want the £1,000?",
+        "ask": "Does the owner really want to sell the chair?"
+      },
+      {
+        "id": 2,
+        "fact": "The chair has sentimental value: it belonged to her grandfather.",
+        "hint": "Why would a plain chair matter so much to her?",
+        "ask": "Why does this plain chair matter to her?"
+      },
+      {
+        "id": 3,
+        "fact": "Customers kept asking to buy it, and the huge price stops them.",
+        "hint": "What would happen if the chair had no price tag at all?",
+        "ask": "What is the huge price actually for?"
+      }
+    ]
+  },
+  {
+    "id": "plastic-plant",
+    "title": "The Plastic Plant",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every morning an old man carefully waters a potted plant on his windowsill. The plant is made of plastic, and it was his daughter who bought it for him.",
+    "solution": "The man has memory problems and often forgets that he has already watered his plants, so he watered his real plants several times a day until they died. Watering is a routine he loves, so his daughter gave him a plastic plant: he keeps his morning habit and the plant never dies.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "He has memory problems and forgets that he has already watered.",
+        "hint": "Does he remember what he did an hour ago?",
+        "ask": "Why does he keep watering?"
+      },
+      {
+        "id": 2,
+        "fact": "His real plants died from too much water.",
+        "hint": "What happens to a plant that is watered five times a day?",
+        "ask": "What happened to the plants he had before?"
+      },
+      {
+        "id": 3,
+        "fact": "The plastic plant lets him keep a routine he enjoys.",
+        "hint": "Why not simply take the watering can away?",
+        "ask": "Why did his daughter choose a plastic plant?"
+      }
+    ]
+  },
+  {
+    "id": "same-book",
+    "title": "The Same Book Every Year",
+    "difficulty": "hard",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "Every January a woman buys the new edition of the same city guidebook. She reads one page, smiles, and puts the book on a shelf next to all the others.",
+    "solution": "She owns a small family restaurant. Every year the guidebook publishes a list of the city's best places to eat. She buys each new edition to check that her restaurant is still on the list, and she keeps every copy as a record of the years it was included.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "She owns a restaurant in the city.",
+        "hint": "What might she have to do with the city the guide describes?",
+        "ask": "What is her connection to the city?"
+      },
+      {
+        "id": 2,
+        "fact": "She checks that her restaurant is still listed in the guide.",
+        "hint": "What is on the one page she reads?",
+        "ask": "What is on the one page she reads?"
+      },
+      {
+        "id": 3,
+        "fact": "She keeps the copies as a record of the years it was listed.",
+        "hint": "Why keep a book she only reads one page of?",
+        "ask": "Why does she keep every copy?"
+      }
+    ]
+  },
+  {
+    "id": "slowest-winner",
+    "title": "The Slowest Winner",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "In a bicycle race, the rider who crosses the finish line last is declared the winner. Every rider is trying as hard as they can.",
+    "solution": "It is a slow bicycle race. A rider is out of the race if a foot touches the ground or the bike leaves its lane, so riders work hard to go as slowly as possible while keeping their balance. The last rider to finish without breaking these rules wins.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The aim of the race is to ride as slowly as possible.",
+        "hint": "What if winning means being last?",
+        "ask": "What is the goal of this race?"
+      },
+      {
+        "id": 2,
+        "fact": "A rider who puts a foot down is out, so balancing at very low speed is the hard part.",
+        "hint": "What makes riding very slowly difficult?",
+        "ask": "What makes riding this way hard?"
+      }
+    ]
+  },
+  {
+    "id": "missed-penalty",
+    "title": "The Missed Penalty",
+    "difficulty": "medium",
+    "rating": "mild",
+    "source": "original",
+    "scenario": "A footballer takes a penalty and deliberately kicks the ball wide of the goal. His own team's fans stand up and applaud him.",
+    "solution": "The referee had given the penalty by mistake: the player had not been fouled, and he knew it. Since the referee would not change the decision, he missed on purpose so that his team would not score an unfair goal. The fans applauded his fair play.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The penalty was given by mistake; there had been no foul.",
+        "hint": "Should there have been a penalty at all?",
+        "ask": "Should there have been a penalty at all?"
+      },
+      {
+        "id": 2,
+        "fact": "He missed on purpose so his team would not get an unfair goal.",
+        "hint": "Why would a player not want to score?",
+        "ask": "Why would he not want to score?"
+      },
+      {
+        "id": 3,
+        "fact": "The fans were applauding his honesty.",
+        "hint": "What were the fans really cheering for?",
+        "ask": "What were the fans applauding?"
+      }
+    ]
+  },
+  {
+    "id": "birthday-surprise",
+    "title": "The Birthday Surprise",
+    "difficulty": "medium",
+    "rating": "dark",
+    "source": "Adapted and translated from a Chinese lateral thinking puzzle",
+    "scenario": "A wealthy woman marries a man more than ten years younger than her. On her birthday, her husband tells her to come home early that evening because he has a surprise for her. She drives home, and only after she arrives does he come in from outside. He gives her a bouquet of flowers and hurries off to cook dinner. The next day, the woman is dead.",
+    "solution": "The husband had hidden in the boot of her car. He planned to jump out and surprise her, then take her to a restaurant he had booked. But on the drive he found out that she had another man in the car with her: she was having an affair. Heartbroken, he stayed hidden. When she got home, he climbed out and secretly tampered with the car to take revenge. Then he came in, gave her the flowers and cooked dinner as if nothing had happened. The next day she drove the car and died in a crash.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The husband hid in her car to surprise her.",
+        "hint": "The surprise has something to do with her car.",
+        "ask": "Where was the husband before he came in?"
+      },
+      {
+        "id": 2,
+        "fact": "From inside the car he found out she was having an affair.",
+        "hint": "What could he have learned on the drive home?",
+        "ask": "What did he find out on the way?"
+      },
+      {
+        "id": 3,
+        "fact": "He tampered with the car, and she died in a crash the next day.",
+        "hint": "Where did she die, and what was she doing?",
+        "ask": "How did she die the next day?"
+      }
+    ]
+  },
+  {
+    "id": "room-305",
+    "title": "Room 305",
+    "difficulty": "hard",
+    "rating": "dark",
+    "source": "Adapted and translated from a Chinese lateral thinking puzzle",
+    "scenario": "Xiaohua loves fortune-telling. In her first week at university she reads the fortunes of her three roommates and tells them all they will have good luck. Her family is just as superstitious: that evening her mother calls to ask which room she is in. \"Room 305,\" says Xiaohua. \"Then that's all right,\" says her mother. The next day Xiaohua asks one of her roommates to come with her to buy fish and set them free in the river, to earn good karma. That evening, only Xiaohua comes back.",
+    "solution": "Her mother was relieved because 305 has no 4 in it. In Chinese, \"four\" (si) sounds like \"death\" (si), so four is an unlucky number. Then Xiaohua realised that her room had four people in it. To get rid of the bad luck, she decided that one roommate had to die. At the river she pushed the roommate into the water and drowned her, then released the fish to make up for the bad karma of the killing.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "Four is unlucky because in Chinese it sounds like \"death\".",
+        "hint": "Why was her mother relieved to hear the room number? Think about how numbers sound in Chinese.",
+        "ask": "Why was her mother relieved by the room number?"
+      },
+      {
+        "id": 2,
+        "fact": "Xiaohua realised there were four people in her room.",
+        "hint": "Count the people in the room.",
+        "ask": "How many people live in her room?"
+      },
+      {
+        "id": 3,
+        "fact": "She drowned the roommate in the river, and released the fish to make up for it.",
+        "hint": "What happened at the river, and what were the fish for?",
+        "ask": "What happened at the river?"
+      }
+    ]
+  },
+  {
+    "id": "strange-parcels",
+    "title": "The Strange Parcels",
+    "difficulty": "hard",
+    "rating": "dark",
+    "source": "Adapted and translated from a Chinese lateral thinking puzzle",
+    "scenario": "A man keeps sending a young woman small gifts by courier, although she has told him she is not interested. Fed up, she moves house. Soon after, unknown parcels start arriving at her new home. Furious, she collects them all, gives them back to him in person and warns him that she will call the police if he bothers her again. He apologises and promises to stop. A few days later he is dead, and she moves house again.",
+    "solution": "The man did not know her new address: he was still sending gifts to the old one. The parcels at her new home were not from him at all. They were addressed to the previous occupant, who had enemies, and they contained poisoned food. When she gave them back, the man saw they were not his gifts, but he opened them, found food and ate it, and died of poisoning. She did not know about the poison and did not mean to harm him: his death was an accident she caused without knowing. When she learned that he had died, and strange parcels kept arriving, she understood that someone was trying to kill whoever lived there, and she moved again. (It does not matter which she learned first.)",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "The parcels at her new home were not from him; they were meant for the previous occupant.",
+        "hint": "Did he even know her new address?",
+        "ask": "Who were the parcels at the new home really for?"
+      },
+      {
+        "id": 2,
+        "fact": "The parcels contained poisoned food, and he died after eating it.",
+        "hint": "What was inside the parcels she gave back?",
+        "ask": "How did the man die?"
+      },
+      {
+        "id": 3,
+        "fact": "She moved again because she realised the parcels were meant to kill whoever lived there.",
+        "hint": "Why move again once he can no longer bother her?",
+        "ask": "Why did she move again?"
+      }
+    ]
+  },
+  {
+    "id": "vr-birthday",
+    "title": "Killed Twice",
+    "difficulty": "medium",
+    "rating": "dark",
+    "source": "Adapted and translated from a Chinese lateral thinking puzzle",
+    "scenario": "A girl's new boyfriend loves video games, so for his birthday she buys him the newest graphics card. When she arrives to give it to him, he is in the middle of a game. That day, he kills her twice.",
+    "solution": "He was playing a virtual reality (VR) game with a headset on, so he could not see the real room around him, and he played by moving his body. As she came close with the present, he threw a punch in the game and hit her for real, knocking her unconscious. When he took the headset off, he thought he had killed her and, in a panic, threw her \"body\" into the water. She came round in the water, but he could not swim and could only watch her drown. So he killed her twice: first, as he believed, with the punch; then for real, by throwing her into the water.",
+    "key_facts": [
+      {
+        "id": 1,
+        "fact": "He was playing a VR game with a headset on and could not see her.",
+        "hint": "What kind of game can you not see the real room in?",
+        "ask": "What kind of game was he playing?"
+      },
+      {
+        "id": 2,
+        "fact": "His punch in the game knocked her out, and he thought he had killed her.",
+        "hint": "In some games, you move your whole body to play.",
+        "ask": "What happened the first time?"
+      },
+      {
+        "id": 3,
+        "fact": "He threw her into the water, and she drowned after she woke up.",
+        "hint": "What did he do with her after the first time?",
+        "ask": "What happened the second time?"
+      }
+    ]
+  }
+]

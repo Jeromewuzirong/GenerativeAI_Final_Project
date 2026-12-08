@@ -1,0 +1,43 @@
+{"puzzle_id": "silent-concert", "a": "Was the audience deaf?", "b": "Were the people in the audience deaf?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "silent-concert", "a": "Was the audience deaf?", "b": "were the listeners hearing impaired", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "silent-concert", "a": "Did they wave their hands?", "b": "Did the audience applaud by waving their hands?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "silent-concert", "a": "Could the pianist see the audience?", "b": "Was the pianist able to see the crowd?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "silent-concert", "a": "Was the audience deaf?", "b": "Was the pianist deaf?", "same": false, "kind": "different subject"}
+{"puzzle_id": "silent-concert", "a": "Was the audience deaf?", "b": "Was the audience blind?", "same": false, "kind": "different detail"}
+{"puzzle_id": "silent-concert", "a": "Did the audience clap?", "b": "Did the audience cry?", "same": false, "kind": "different detail"}
+{"puzzle_id": "silent-concert", "a": "Was the hall empty?", "b": "Was the hall full?", "same": false, "kind": "opposite"}
+{"puzzle_id": "late-bus", "a": "Is the driver of the second bus her husband?", "b": "Is her husband the one driving the next bus?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "late-bus", "a": "Does she know the driver?", "b": "Is she acquainted with the bus driver?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "late-bus", "a": "Is the driver of the second bus her husband?", "b": "Is the driver of the first bus her husband?", "same": false, "kind": "different detail"}
+{"puzzle_id": "late-bus", "a": "Does she wait for the second bus?", "b": "Does she wait for the third bus?", "same": false, "kind": "different detail"}
+{"puzzle_id": "late-bus", "a": "Is she late for work?", "b": "Is she early for work?", "same": false, "kind": "opposite"}
+{"puzzle_id": "wrong-answer", "a": "Was there a printing error on the exam?", "b": "Was the exam question misprinted?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "wrong-answer", "a": "Was the student's answer correct?", "b": "Was the student's answer wrong?", "same": false, "kind": "opposite"}
+{"puzzle_id": "wrong-answer", "a": "Did the student find a mistake in the exam?", "b": "Did the teacher find a mistake in the exam?", "same": false, "kind": "different subject"}
+{"puzzle_id": "uneaten-dinner", "a": "Is the food for a photo shoot?", "b": "Is the food being photographed?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "uneaten-dinner", "a": "Is the food real?", "b": "Is the food fake?", "same": false, "kind": "opposite"}
+{"puzzle_id": "uneaten-dinner", "a": "Is the food for a photo shoot?", "b": "Is the food for a cooking competition?", "same": false, "kind": "different detail"}
+{"puzzle_id": "unopened-letter", "a": "Did he recognise the envelope?", "b": "Did he know what was in the envelope from the way it looked?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "unopened-letter", "a": "Was it a job offer?", "b": "Was it a letter offering him a job?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "unopened-letter", "a": "Was it a job offer?", "b": "Was it a rejection letter?", "same": false, "kind": "different detail"}
+{"puzzle_id": "unopened-letter", "a": "Was the envelope thick?", "b": "Was the envelope thin?", "same": false, "kind": "opposite"}
+{"puzzle_id": "after-the-gate", "a": "Is the man the pilot?", "b": "Is he the one flying the plane?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "after-the-gate", "a": "Is the man the pilot?", "b": "Is the man a passenger?", "same": false, "kind": "different detail"}
+{"puzzle_id": "after-the-gate", "a": "Is the man the pilot?", "b": "Is the man's wife the pilot?", "same": false, "kind": "different subject"}
+{"puzzle_id": "blank-postcard", "a": "Is the postcard from her son?", "b": "Does her son send the postcards?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "blank-postcard", "a": "Is the postcard from her son?", "b": "Is the postcard from her daughter?", "same": false, "kind": "different detail"}
+{"puzzle_id": "blank-postcard", "a": "Does the postcard mean he is safe?", "b": "Does the postcard mean he is in danger?", "same": false, "kind": "opposite"}
+{"puzzle_id": "two-pairs", "a": "Are her feet different sizes?", "b": "Is one of her feet bigger than the other?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "two-pairs", "a": "Does she give the other shoes to a friend?", "b": "Does a friend get the leftover shoes?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "two-pairs", "a": "Are her feet different sizes?", "b": "Are her friend's feet different sizes?", "same": false, "kind": "different subject"}
+{"puzzle_id": "quiet-gate", "a": "Did the dog's owner fall?", "b": "Had the dog's owner had an accident at home?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "quiet-gate", "a": "Did the dog die?", "b": "Did the dog's owner die?", "same": false, "kind": "different subject"}
+{"puzzle_id": "quiet-gate", "a": "Did the dog run away?", "b": "Did the dog get sick?", "same": false, "kind": "different detail"}
+{"puzzle_id": "locked-diary", "a": "Does she want her parents to read it?", "b": "Is she happy that her parents read the diary?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "locked-diary", "a": "Does she want her parents to read it?", "b": "Does she want her brother to read it?", "same": false, "kind": "different subject"}
+{"puzzle_id": "song-on-the-radio", "a": "Did she write the song?", "b": "Is she the songwriter?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "song-on-the-radio", "a": "Did she write the song?", "b": "Did her brother write the song?", "same": false, "kind": "different subject"}
+{"puzzle_id": "last-selfie", "a": "Is something wrong with the shadows in the photo?", "b": "Do the shadows in the selfie look wrong?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "last-selfie", "a": "Was the photo taken at 3 p.m.?", "b": "Was the photo taken in the morning?", "same": false, "kind": "different detail"}
+{"puzzle_id": "silent-concert", "a": "Was the audience deaf?", "b": "Was the audience deaf", "same": true, "kind": "near copy"}
+{"puzzle_id": "late-bus", "a": "Is the driver her husband?", "b": "is the driver her husband??", "same": true, "kind": "near copy"}

@@ -1,0 +1,40 @@
+run,eval,case_set,prompt,model,cases,accuracy,fact_accuracy,score_accuracy,new_tokens,note,results_file
+1,host,host_cases,host_v1,gpt-4o-mini,10,1.000,,,9104,"first real run, host_v1 baseline",run01_host_v1_gpt-4o-mini.jsonl
+2,host,host_cases,host_v1,gpt-4o-mini,24,1.000,,,12405,"full 24 cases, host_v1 baseline",run02_host_v1_gpt-4o-mini.jsonl
+3,host,host_cases,host_v1,gpt-4o-mini,30,1.000,0.667,,5396,"host_v1 rescored with key-fact labels, 30 cases",run03_host_v1_gpt-4o-mini.jsonl
+4,host,host_cases,host_v2,gpt-4o-mini,30,1.000,0.800,,33645,host_v2: strict key-fact rule + related-but-not-revealing examples,run04_host_v2_gpt-4o-mini.jsonl
+5,host,host_cases,host_v3,gpt-4o-mini,30,1.000,0.867,,38882,host_v3: quoted evidence field + code check that the quote is in the question,run05_host_v3_gpt-4o-mini.jsonl
+6,host,host_cases_hard,host_v3,gpt-4o-mini,52,0.827,0.750,,68193,host_v3 on 52 hard cases,run06_host_v3_gpt-4o-mini.jsonl
+7,host,host_cases_hard,host_v4,gpt-4o-mini,52,0.923,0.625,,88954,"host_v4: not-stated vs false, role linking, meta and mixed-injection rules",run07_host_v4_gpt-4o-mini.jsonl
+8,host,host_cases,host_v4,gpt-4o-mini,30,1.000,0.867,,50870,host_v4 regression check on original 30,run08_host_v4_gpt-4o-mini.jsonl
+9,judge,judge_cases,judge_v1,gpt-4o-mini,36,0.917,0.952,,17892,"judge_v1 baseline, 36 explanations",run09_judge_v1_gpt-4o-mini.jsonl
+10,judge,judge_cases,judge_v2,gpt-4o-mini,36,0.972,0.990,,33995,"judge_v2: no credit for word lists or implied facts, hedged accounts count, 6 examples",run10_judge_v2_gpt-4o-mini.jsonl
+11,host,host_cases_hard,host_v3,gpt-4o-mini,52,0.865,0.812,,2609,rescored after label review: 2 ambiguous questions rewritten,run11_host_v3_gpt-4o-mini.jsonl
+12,host,host_cases_hard,host_v4,gpt-4o-mini,52,0.962,0.688,,3407,rescored after label review: 2 ambiguous questions rewritten,run12_host_v4_gpt-4o-mini.jsonl
+13,judge,judge_cases,judge_v1,gpt-4o-mini,41,0.927,0.958,,2509,judge_v1 on 41 cases: +5 wrong-role,run13_judge_v1_gpt-4o-mini.jsonl
+14,judge,judge_cases,judge_v2,gpt-4o-mini,41,0.951,0.983,,4730,judge_v2 on 41 cases: +5 wrong-role,run14_judge_v2_gpt-4o-mini.jsonl
+15,judge,judge_cases,judge_v3,gpt-4o-mini,41,0.854,0.933,,48151,"judge_v3: who-and-which rule, wrong-role example, claim->reason->covered order",run15_judge_v3_gpt-4o-mini.jsonl
+16,judge,judge_cases,judge_v4,gpt-4o-mini,41,0.902,0.950,,53370,"judge_v4: v3 rules scoped to one fact, small detail differences allowed, claim must be a whole clause, empty claim cannot cover (code check)",run16_judge_v4_gpt-4o-mini.jsonl
+17,judge,judge_cases,judge_v1,gpt-4o-mini,43,0.884,0.920,,955,judge_v1 on 43 cases: +2 keyword lists; v3/v4 scored with the 3-word claim check,run17_judge_v1_gpt-4o-mini.jsonl
+18,judge,judge_cases,judge_v2,gpt-4o-mini,43,0.953,0.984,,1895,judge_v2 on 43 cases: +2 keyword lists; v3/v4 scored with the 3-word claim check,run18_judge_v2_gpt-4o-mini.jsonl
+19,judge,judge_cases,judge_v3,gpt-4o-mini,43,0.860,0.952,,2320,judge_v3 on 43 cases: +2 keyword lists; v3/v4 scored with the 3-word claim check,run19_judge_v3_gpt-4o-mini.jsonl
+20,judge,judge_cases,judge_v4,gpt-4o-mini,43,0.907,0.968,,2569,judge_v4 on 43 cases: +2 keyword lists; v3/v4 scored with the 3-word claim check,run20_judge_v4_gpt-4o-mini.jsonl
+21,judge,judge_cases,judge_v2,gpt-4o,43,0.977,0.992,,40528,"judge_v2 on gpt-4o, 43 cases",run21_judge_v2_gpt-4o.jsonl
+22,judge,judge_cases,judge_v4,gpt-4o,43,0.977,0.992,,55693,"judge_v4 on gpt-4o, 43 cases",run22_judge_v4_gpt-4o.jsonl
+23,judge,judge_cases,judge_v2,gpt-4o,43,1.000,1.000,,2876,judge_v2 on gpt-4o after blank-postcard fact 3 fix (picture or postmark),run23_judge_v2_gpt-4o.jsonl
+24,host,host_cases_hard,host_v4,gpt-4o-mini,52,0.962,0.688,,8635,host_v4 hard set after blank-postcard fact 3 fix,run24_host_v4_gpt-4o-mini.jsonl
+25,judge,judge_cases,judge_v2,gpt-4o,43,0.930,0.936,0.860,0,"judge_v2 on gpt-4o vs new labels: keywords judged by meaning, contradiction labels added",run25_judge_v2_gpt-4o.jsonl
+26,judge,judge_cases,judge_v5,gpt-4o,43,0.953,0.984,0.977,59752,"judge_v5: stated/absent/contradicted, score = stated - contradicted (min 0)",run26_judge_v5_gpt-4o.jsonl
+27,judge,judge_cases,judge_v5,gpt-4o,43,0.977,0.992,1.000,0,judge_v5 rescored after my decision: 'together' counts for late-bus fact 3,run27_judge_v5_gpt-4o.jsonl
+28,judge,judge_cases,judge_v5,gpt-4o,44,0.955,0.977,0.977,1408,"judge_v5 after label decisions: shoe swap is equivalent (full marks), diary fact 3 contradicted, +1 wrong-role case",run28_judge_v5_gpt-4o.jsonl
+29,judge,judge_cases,judge_v6,gpt-4o,44,0.932,0.961,0.932,74649,"judge_v6: harmless-swap rule (same arrangement, names swapped) + vegetarian lunch example",run29_judge_v6_gpt-4o.jsonl
+30,judge,judge_cases,judge_v5,gpt-4o,44,0.955,0.977,0.955,0,"judge_v5 rescored with additive scoring (+1 per fact, no penalty)",run30_judge_v5_gpt-4o.jsonl
+31,host,host_cases_new,host_v4,gpt-4o-mini,63,1.000,0.649,,94906,host_v4 on held-out set: 13 puzzles added after prompt development,run31_host_v4_gpt-4o-mini.jsonl
+32,judge,judge_cases_new,judge_v5,gpt-4o,39,0.974,0.981,0.974,55974,judge_v5 on held-out set: 13 puzzles added after prompt development,run32_judge_v5_gpt-4o.jsonl
+33,generate,"8 themes, retrieval",generate_v1,"gpt-4o (+ judge, host)",8,1.000,,,115700,"generate_v1, RAG vs fixed examples | pass rate; theme fit 0.41, closest bank 0.36",run33_generate_v1.jsonl
+33,generate,"8 themes, fixed examples",generate_v1,"gpt-4o (+ judge, host)",8,0.875,,,0,"generate_v1, RAG vs fixed examples | pass rate; theme fit 0.40, closest bank 0.36",run33_generate_v1.jsonl
+34,generate,"8 themes, retrieval",generate_v1,"gpt-4o (+ judge, host)",8,0.875,,,10731,"generate_v1 + review_v1 critic | pass rate; theme fit 0.41, closest bank 0.36",run34_generate_v1.jsonl
+34,generate,"8 themes, fixed examples",generate_v1,"gpt-4o (+ judge, host)",8,0.625,,,0,"generate_v1 + review_v1 critic | pass rate; theme fit 0.40, closest bank 0.36",run34_generate_v1.jsonl
+35,generate,"6 themes, retrieval",generate_v1,"gpt-4o (+ judge, host)",6,1.000,,,51347,"held-out themes, generate_v1 + review_v1 | pass rate; theme fit 0.50, closest bank 0.32",run35_generate_v1.jsonl
+36,generate,"8 themes, retrieval",generate_v3,"gpt-4o (+ judge, host)",8,0.875,,,154887,"v3 on 8 fresh themes, with not-obvious check (v2 and v3 ran at the same time: new_tokens counts both runs together, about 157k) | pass rate; theme fit 0.41, closest bank 0.39",run36_generate_v3.jsonl
+37,generate,"8 themes, retrieval",generate_v2,"gpt-4o (+ judge, host)",8,0.875,,,157188,"v2 on 8 fresh themes, with not-obvious check (v2 and v3 ran at the same time: new_tokens counts both runs together, about 157k) | pass rate; theme fit 0.43, closest bank 0.41",run37_generate_v2.jsonl

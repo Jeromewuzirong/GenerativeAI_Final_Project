@@ -1,0 +1,15 @@
+{"puzzle_id": "black-window", "a": "Was the window painted black?", "b": "Was the window painted black", "same": true, "kind": "near copy"}
+{"puzzle_id": "black-window", "a": "Was the window painted black?", "b": "was the window painted black ?", "same": true, "kind": "near copy"}
+{"puzzle_id": "empty-seat", "a": "Did someone die?", "b": "Did someone die??", "same": true, "kind": "near copy"}
+{"puzzle_id": "empty-seat", "a": "Is the seat for a person who died?", "b": "Is the empty seat for someone who passed away?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "winter-van", "a": "Was it winter?", "b": "Was it during the winter?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "july-snowman", "a": "Do they live in the southern hemisphere?", "b": "Do they live south of the equator?", "same": true, "kind": "paraphrase"}
+{"puzzle_id": "same-book", "a": "Did she read the book twice?", "b": "Did she read the book three times?", "same": false, "kind": "number"}
+{"puzzle_id": "same-book", "a": "Did she read the book?", "b": "Did she not read the book?", "same": false, "kind": "negation"}
+{"puzzle_id": "slowest-winner", "a": "Did the slowest runner win?", "b": "Did the fastest runner win?", "same": false, "kind": "opposite"}
+{"puzzle_id": "slowest-winner", "a": "Was it the first race?", "b": "Was it the last race?", "same": false, "kind": "different detail"}
+{"puzzle_id": "missed-penalty", "a": "Did he miss the penalty on purpose?", "b": "Did he miss the penalty by accident?", "same": false, "kind": "opposite"}
+{"puzzle_id": "missed-penalty", "a": "Did he miss the penalty on purpose?", "b": "Did the goalkeeper miss the penalty on purpose?", "same": false, "kind": "different subject"}
+{"puzzle_id": "room-305", "a": "Were there four people in the room?", "b": "Were there five people in the room?", "same": false, "kind": "number"}
+{"puzzle_id": "room-305", "a": "Were there four people in the room?", "b": "were there 4 people in the room", "same": true, "kind": "near copy"}
+{"puzzle_id": "plastic-plant", "a": "Is the plant fake?", "b": "Is the plant not real?", "same": true, "kind": "negation paraphrase"}

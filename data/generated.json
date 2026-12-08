@@ -1,0 +1,66 @@
+[
+ {
+  "id": "ai-the-empty-exhibit",
+  "title": "The Empty Exhibit",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v1, retrieval)",
+  "theme": "a museum",
+  "examples": [
+   "thousand-pound-chair",
+   "silent-concert",
+   "black-window"
+  ],
+  "scenario": "A museum opens a new exhibit, but the room is completely empty. Despite this, visitors flock to see it, and the museum director is thrilled.",
+  "solution": "The exhibit is an immersive sound installation. The room is empty to allow visitors to focus on the audio experience, which is played through hidden speakers. The director is thrilled because the exhibit is a success, drawing large crowds who appreciate the innovative approach.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The exhibit is an audio installation.",
+    "hint": "What kind of exhibit doesn't need physical objects?"
+   },
+   {
+    "id": 2,
+    "fact": "The room is empty to enhance the audio experience.",
+    "hint": "Why might an empty space be beneficial for certain senses?"
+   },
+   {
+    "id": 3,
+    "fact": "The exhibit is successful and draws large crowds.",
+    "hint": "What could make an unusual exhibit popular?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 25 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle silent-concert at 0.46 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "passes the rubric"
+   }
+  ]
+ }
+]
