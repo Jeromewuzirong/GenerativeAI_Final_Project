@@ -13,11 +13,14 @@ from types import SimpleNamespace
 
 class FakeClient:
     def __init__(self, host_answer: dict | None = None, covered_ids: set[int] | None = None, claim: str = "an offline stub claim",
-                 contradicted_ids: set[int] | None = None):
+                 contradicted_ids: set[int] | None = None, failed_steps: set[str] | None = None,
+                 self_check_problems: dict[str, str] | None = None):
         self.host_answer = host_answer or {"reason": "offline stub", "answer": "Irrelevant", "key_fact": None}
         self.covered_ids = covered_ids or set()
         self.contradicted_ids = contradicted_ids or set()
         self.claim = claim  # written for covered facts; "" lets tests hit the empty-claim check
+        self.failed_steps = failed_steps or set()  # self-check steps that fail
+        self.self_check_problems = self_check_problems or {}  # revise_v3: {step: severity}
         self.calls = 0
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
         self.embeddings = SimpleNamespace(create=self._embed)
@@ -46,6 +49,13 @@ class FakeClient:
             payload = self.host_answer
         elif name == "first_guess":
             payload = {"guess": "An offline stub guess."}
+        elif name == "self_check":
+            steps = response_format["json_schema"]["schema"]["required"][:-1]
+            payload = {**{s: {"reason": "offline stub", "pass": s not in self.failed_steps} for s in steps},
+                       "problems": [f"{s}: offline stub" for s in steps if s in self.failed_steps]}
+        elif name == "self_check_v3":
+            payload = {"problems": [{"step": s, "problem": "offline stub", "severity": sev}
+                                    for s, sev in sorted(self.self_check_problems.items())]}
         else:
             ids = [int(i) for i in re.findall(r"^(\d+)\. ", messages[0]["content"], flags=re.M)]
             item = response_format["json_schema"]["schema"]["properties"]["facts"]["items"]["properties"]

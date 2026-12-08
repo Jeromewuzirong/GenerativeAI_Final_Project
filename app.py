@@ -14,12 +14,13 @@ import streamlit as st
 
 from puzzlehost import llm
 from puzzlehost.host import ask
-from puzzlehost.generate import check, generate, load_generated, passed, save_generated
+from puzzlehost.generate import check, earlier_scenarios, generate, known_status, load_generated, passed, save_generated
 from puzzlehost.judge import JUDGE_MODEL, judge
 from puzzlehost.puzzles import load_puzzles
 from puzzlehost.similar import find_repeat
 
 OFFLINE = os.getenv("PUZZLEHOST_OFFLINE") == "1"
+MAX_GEN_TRIES = 4  # about half the tries pass, so 4 tries find a puzzle about 15 times in 16
 if OFFLINE:
     from puzzlehost.fake import FakeClient
 
@@ -118,30 +119,77 @@ with st.sidebar:
     with st.expander("Create a new puzzle (AI, experimental)"):
         st.caption(
             "Give a theme. The model writes a puzzle using similar puzzles from the bank as examples, then it must "
-            "pass seven automatic checks (form, safety, originality, consistency, the host can answer it, not too obvious, a review) "
-            "before it is saved. Takes about half a minute."
+            "pass nine automatic checks (form, overlap with the scenario, safety, originality, consistency, the host can answer it, not too obvious, a self-check, a review) "
+            f"before it is saved. A rejected try is replaced by a new one automatically, up to {MAX_GEN_TRIES} tries "
+            "(about one minute each)."
         )
-        theme = st.text_input("Theme", max_chars=80, placeholder="e.g. a lighthouse, a bakery, chess")
-        if st.button("Generate", use_container_width=True, disabled=OFFLINE,
-                     help="Not available in offline mode." if OFFLINE else "Uses the strong model: about 10,000 tokens per puzzle."):
+        # Generating takes minutes. Any click or edit during a run makes Streamlit stop it halfway, so the press is
+        # stored and the next run does the work with the theme box and the button locked.
+        running = st.session_state.get("gen_theme") is not None
+        theme = st.text_input("Theme", max_chars=80, placeholder="e.g. a lighthouse, a bakery, chess", disabled=running)
+        if st.button("Generate", use_container_width=True, disabled=OFFLINE or running,
+                     help="Not available in offline mode." if OFFLINE else
+                     f"Uses the strong model: about 12,000 tokens per try, up to {MAX_GEN_TRIES} tries."):
+            st.session_state.gen_theme = theme
+            st.session_state.gen_report, st.session_state.gen_error = None, None
+            st.rerun()
+        if running:
+            theme = st.session_state.gen_theme
+            key = " ".join(theme.strip().lower().split()) or "everyday life"
+            tried = st.session_state.setdefault("gen_tried", {}).setdefault(key, [])
+            attempts, saved = [], None
+            progress = st.empty()
+            done: list[str] = []
             try:
-                with st.spinner("Writing and checking a puzzle..."):
-                    new = generate(theme)
-                    results = check(new)
+                with st.spinner("Writing and checking a puzzle... (please wait; clicking elsewhere stops it)"):
+                    for n in range(1, MAX_GEN_TRIES + 1):
+                        progress.caption("\n\n".join(done + [f"Try {n} of {MAX_GEN_TRIES}..."]))
+                        # earlier puzzles for this theme (saved, removed, or failed this session) ask for a new story
+                        new = generate(theme, avoid=earlier_scenarios(theme) + tried)
+                        tried.append(new["scenario"])
+                        status = known_status(new)
+                        results = [] if status else check(new)
+                        ok = not status and passed(results)
+                        attempts.append({"title": new["title"], "results": results, "ok": ok, "known": status})
+                        if ok:
+                            saved = save_generated(new, results)
+                            break
+                        why = status or next((f"{r['check']}: {r['detail']}" for r in results if not r["ok"]), "")
+                        done.append(f"✗ try {n}, {new['title']}: {why[:120]}")
             except llm.BudgetExceeded as e:
-                st.error(str(e))
+                error = str(e)
             except Exception as e:
-                st.error(f"Could not create a puzzle: {e}")
+                error = f"Could not create a puzzle: {e}"
             else:
-                st.session_state.gen_report = {"title": new["title"], "results": results, "ok": passed(results)}
-                if passed(results):
-                    saved = save_generated(new, results)
-                    new_game(saved["id"])
-                    st.rerun()
+                error = None
+            finally:
+                st.session_state.gen_theme = None  # also when the run is stopped by another click
+            progress.empty()
+            # store the outcome and redraw the page from scratch: a long run that changes the elements in place can
+            # leave the browser's page out of step with the app (a "removeChild" error in the sidebar)
+            st.session_state.gen_report, st.session_state.gen_error = attempts, error
+            if saved:
+                new_game(saved["id"])
+            st.rerun()
+        if st.session_state.get("gen_error"):
+            st.error(st.session_state.gen_error)
         report = st.session_state.get("gen_report")
         if report:
-            st.markdown(f"**{html.escape(report['title'])}**: " + ("saved and started" if report["ok"] else "rejected, nothing saved"))
-            for r in report["results"]:
+            known = {"saved": "the same puzzle is already in the list", "rejected": "the same puzzle was removed earlier"}
+            last = report[-1]
+            if last["ok"]:
+                st.markdown(f"**{html.escape(last['title'])}**: saved and started"
+                            + (f" (try {len(report)}; {len(report) - 1} rejected)" if len(report) > 1 else ""))
+            else:
+                st.markdown(f"No puzzle passed in {len(report)} tries, nothing saved. Press Generate to try again, "
+                            "or change the theme.")
+            for a in report[:-1]:
+                why = known.get(a["known"]) or next((f"{r['check']}: {r['detail']}" for r in a["results"] if not r["ok"]), "")
+                st.caption(f"✗ {a['title']}: {why}")
+            st.markdown(f"Checks for **{html.escape(last['title'])}**:")
+            if last["known"]:
+                st.caption(known[last["known"]])
+            for r in last["results"]:
                 st.caption(f"{'✓' if r['ok'] else '✗'} {r['check']}: {r['detail']}")
 
     st.divider()

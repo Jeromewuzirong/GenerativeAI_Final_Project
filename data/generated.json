@@ -62,5 +62,836 @@
     "detail": "passes the rubric"
    }
   ]
+ },
+ {
+  "id": "ai-the-missed-train",
+  "title": "The Missed Train",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v3, retrieval)",
+  "theme": "everyday life",
+  "examples": [
+   "plastic-plant",
+   "late-bus",
+   "uneaten-dinner"
+  ],
+  "scenario": "Every morning, a man arrives at the train station just as his train departs. He smiles and sits on a bench, waiting for the next one.",
+  "solution": "The man is retired and enjoys watching the trains come and go. He arrives at the station at the same time every day to watch the train he used to take to work, reminiscing about his working days. Missing the train is part of his routine, and he enjoys the peaceful time at the station.",
+  "misleading_assumption": "The man is trying to catch the train.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The man is retired and no longer needs to catch the train.",
+    "hint": "Does he have anywhere he needs to be?",
+    "ask": "Why is he at the station if he doesn't catch the train?"
+   },
+   {
+    "id": 2,
+    "fact": "He enjoys watching the trains as a nostalgic routine.",
+    "hint": "What might someone do for nostalgia?",
+    "ask": "Why does he smile when he misses the train?"
+   },
+   {
+    "id": 3,
+    "fact": "The station visit is a peaceful part of his day.",
+    "hint": "Consider what someone might do to relax.",
+    "ask": "What does he do while waiting for the next train?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 26 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle late-bus at 0.51 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 1/3 key facts ([3]): “The man intentionally arrives late to the station every morning because he enjoys the peaceful time spent waiting for the next train.”"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "passes the rubric"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-anticipating-bark",
+  "title": "The Anticipating Bark",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "dog",
+  "examples": [
+   "quiet-gate",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A dog barks excitedly at a closed door, but no one is on the other side.",
+  "solution": "The dog barks excitedly at the closed door because it hears its owner's car approaching. It has learned to associate the sound with the owner's arrival, even though the owner is not yet inside the house.",
+  "misdirection": "time",
+  "misleading_assumption": "The dog is barking at something currently present behind the door.",
+  "background": "A dog and its owner live in a suburban house. The owner works regular hours and comes home at the same time every day.",
+  "events": "The dog has learned to associate the sound of the owner's car with their arrival home. It barks excitedly at the door when it hears the car, even though the owner is not yet inside.",
+  "motive": "The dog barks because it is excited to see its owner, who it knows will soon be home.",
+  "clue_explanations": [
+   {
+    "detail": "\"A dog barks excitedly\"",
+    "explanation": "The dog is excited because it anticipates its owner's arrival."
+   },
+   {
+    "detail": "\"at a closed door\"",
+    "explanation": "The door is closed because the owner is not yet inside."
+   },
+   {
+    "detail": "\"but no one is on the other side\"",
+    "explanation": "The owner is not yet home, but the dog expects them soon."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "drafts": [
+   {
+    "scenario": "A dog refuses to eat its food, but the owner is not worried.",
+    "problems": [
+     "overlap: solution 62% new words (at least 65%). The solution must reveal what the scenario hides, not repeat it."
+    ]
+   },
+   {
+    "scenario": "A dog barks excitedly at a closed door, but no one is on the other side.",
+    "problems": [
+     "None"
+    ]
+   }
+  ],
+  "ideas": [
+   {
+    "situation": "A dog barks excitedly at a closed door, but no one is on the other side.",
+    "first_guess": "The dog is barking at something it hears or smells outside.",
+    "truth": "The dog is excited because it knows its owner is about to come home."
+   },
+   {
+    "situation": "A dog runs away from its owner at the park, but the owner is not concerned.",
+    "first_guess": "The dog is running towards something interesting or another dog.",
+    "truth": "The dog is running towards a friend of the owner who is waiting to take it for a walk."
+   },
+   {
+    "situation": "A dog barks at a delivery person, but the owner is pleased.",
+    "first_guess": "The owner is pleased because the dog is protecting the house.",
+    "truth": "The owner is pleased because the dog barking reminds them to collect the package."
+   }
+  ],
+  "chosen": 1,
+  "choice_reason": "This idea has a clear twist that is different from the first guess, and it involves a common situation with dogs that can be easily understood. The misdirection is subtle but effective, as it plays on the assumption that the dog is reacting to something present rather than anticipating an event.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The dog barks because it hears its owner's car.",
+    "hint": "The dog reacts to a sound it recognizes.",
+    "ask": "What triggers the dog's barking?"
+   },
+   {
+    "id": 2,
+    "fact": "The dog associates the sound with the owner's arrival.",
+    "hint": "The dog has learned to connect a sound with an event.",
+    "ask": "Why does the dog bark at the door?"
+   },
+   {
+    "id": 3,
+    "fact": "The owner is not yet inside the house.",
+    "hint": "The dog is anticipating something, not reacting to something present.",
+    "ask": "Why is no one on the other side of the door?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 16 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 78% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.55 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 1/3 key facts ([3]): “The dog is barking at the closed door because it hears a noise or smells something interesting on the other side, possibly from outside or another room, but there is no one physically present to respond.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-scratching-cat",
+  "title": "The Scratching Cat",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "cat",
+  "examples": [
+   "quiet-gate",
+   "plastic-plant",
+   "winter-van"
+  ],
+  "scenario": "A cat always scratches at the door when its owner is about to leave, but never when they return.",
+  "solution": "The cat scratches at the door when the owner is about to leave because it has been trained to associate the sound of jingling keys with receiving a treat. The owner jingles her keys when leaving, but not when returning, so the cat only scratches at departure.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The cat scratches because it doesn't want the owner to leave.",
+  "background": "A woman lives in an apartment with her cat, which she has trained to associate the sound of keys with receiving treats.",
+  "events": "The woman trained her cat to expect a treat whenever it hears her keys jingle. Over time, the cat began to scratch at the door whenever it heard the keys, anticipating a treat. This happens only when she is about to leave, as she jingles her keys to grab them, but not when she returns, as she enters quietly.",
+  "motive": "The woman wanted to train her cat to come to her when she jingled her keys, using treats as a reward. The cat's scratching is a conditioned response to the sound of the keys.",
+  "clue_explanations": [
+   {
+    "detail": "\"scratches at the door when its owner is about to leave\"",
+    "explanation": "The cat scratches because it hears the keys jingling, which it associates with treats."
+   },
+   {
+    "detail": "\"never when they return\"",
+    "explanation": "The owner does not jingle her keys when she returns, so the cat does not expect a treat."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "ideas": [
+   {
+    "situation": "A man finds his cat sitting on the roof every morning.",
+    "first_guess": "The cat climbs up there by itself every night.",
+    "truth": "The cat is placed on the roof by a neighbour who feeds it treats there."
+   },
+   {
+    "situation": "A woman notices her cat always returns home with a wet tail.",
+    "first_guess": "The cat is playing in water somewhere outside.",
+    "truth": "The cat is being groomed by a neighbour who uses a wet brush."
+   },
+   {
+    "situation": "A cat always scratches at the door when its owner is about to leave, but never when they return.",
+    "first_guess": "The cat doesn't want the owner to leave.",
+    "truth": "The cat scratches because it hears the owner's keys jingling, which it associates with treats."
+   }
+  ],
+  "chosen": 3,
+  "choice_reason": "This idea has a clear misdirection and a logical explanation that fits everyday experiences with pets. The twist is subtle but reasonable, and the scenario can hint at the key facts without revealing them.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The cat has been trained to associate jingling keys with treats.",
+    "hint": "What sound might the cat be reacting to?",
+    "ask": "What does the cat associate with the sound of keys?"
+   },
+   {
+    "id": 2,
+    "fact": "The owner jingles her keys when leaving but not when returning.",
+    "hint": "What does the owner do differently when leaving compared to returning?",
+    "ask": "What does the owner do with her keys when leaving?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "2 key facts, scenario 19 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 67% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.34 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/2 key facts: “The cat scratches at the door because it wants to go outside and is aware that its owner is leaving, which often means they will take it out. When the owner returns, the cat is not interested in going outside anymore, so it doesn't scratch at the door.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.55/5 (logic 5, fun 4, twist 4, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-unopened-books",
+  "title": "Unopened Books",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "everyday life",
+  "examples": [
+   "plastic-plant",
+   "late-bus",
+   "uneaten-dinner"
+  ],
+  "scenario": "Every week, a woman buys a new book but never reads it. Her bookshelf is full of unread books, yet she continues this routine.",
+  "solution": "The woman buys a new book every week not to read them, but to support a local bookstore she loves. The store is struggling financially, and she wants to help it stay open as a community hub.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The woman buys books with the intention of reading them.",
+  "background": "A woman lives in a small town with a beloved local bookstore.",
+  "events": "Every week, she buys a new book from the store but never reads them. She does this to support the bookstore, which is struggling to stay open.",
+  "motive": "The woman values the bookstore as a community hub and wants to help it survive financially.",
+  "clue_explanations": [
+   {
+    "detail": "\"Every week, a woman buys a new book but never reads it.\"",
+    "explanation": "She buys the books to support the local bookstore, not to read them."
+   },
+   {
+    "detail": "\"Her bookshelf is full of unread books, yet she continues this routine.\"",
+    "explanation": "Her motive is to help the bookstore financially, so the unread books accumulate."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "drafts": [
+   {
+    "scenario": "Every week, a man buys a lottery ticket but never checks if he wins. He continues this routine happily.",
+    "problems": [
+     "overlap: solution 63% new words (at least 65%). The solution must reveal what the scenario hides, not repeat it."
+    ]
+   },
+   {
+    "scenario": "Every week, a woman buys a new book but never reads it. Her bookshelf is full of unread books, yet she continues this routine.",
+    "problems": [
+     "None"
+    ]
+   }
+  ],
+  "ideas": [
+   {
+    "situation": "A woman always leaves her umbrella at home on rainy days.",
+    "first_guess": "She forgets to take it with her.",
+    "truth": "She enjoys walking in the rain and doesn't want to use an umbrella."
+   },
+   {
+    "situation": "A man always takes the stairs even when the elevator is empty and faster.",
+    "first_guess": "He is afraid of elevators.",
+    "truth": "He uses the stairs as part of his daily exercise routine."
+   },
+   {
+    "situation": "A woman buys a new book every week but never reads them.",
+    "first_guess": "She doesn't have time to read them.",
+    "truth": "She buys them to support a local bookstore she loves."
+   }
+  ],
+  "chosen": 3,
+  "choice_reason": "This idea has a clear twist that is different from the first guess and involves a relatable everyday action with a hidden motive that can be hinted at in the scenario.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "She buys books to support a local bookstore.",
+    "hint": "Consider why someone might buy something without using it.",
+    "ask": "Why does she buy the books if she doesn't read them?"
+   },
+   {
+    "id": 2,
+    "fact": "The bookstore is struggling financially.",
+    "hint": "Think about the challenges small businesses face.",
+    "ask": "What is the condition of the bookstore?"
+   },
+   {
+    "id": 3,
+    "fact": "She values the bookstore as a community hub.",
+    "hint": "What might a bookstore represent beyond just selling books?",
+    "ask": "Why is the bookstore important to her?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 24 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 70% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle same-book at 0.63 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/3 key facts: “The woman enjoys the act of buying books and finds joy in collecting them, but she may not have the time or desire to actually read them.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-surprise-inside",
+  "title": "The Surprise Inside",
+  "difficulty": "easy",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "kid",
+  "examples": [
+   "plastic-plant",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A young boy is delighted when his toy car breaks, revealing something unexpected inside.",
+  "solution": "The boy's uncle, known for his playful surprises, gave him a toy car with a hidden compartment. When the toy broke, the boy found a small gift inside, which his uncle had placed there to surprise him. This is why the boy was happy about the broken toy.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The toy breaking is a bad thing, and the kid would be upset about it.",
+  "background": "A young boy receives a toy car as a gift from his uncle, who is known for his playful surprises.",
+  "events": "The boy plays with the toy car until it accidentally breaks. Inside the broken toy, he discovers a hidden compartment containing a small, unexpected gift from his uncle.",
+  "motive": "The uncle wanted to surprise his nephew with a hidden gift, knowing the boy would eventually find it when the toy broke.",
+  "clue_explanations": [
+   {
+    "detail": "\"A young boy is delighted when his toy car breaks\"",
+    "explanation": "The boy's delight is due to finding a hidden gift inside the broken toy, which was placed there by his uncle."
+   },
+   {
+    "detail": "\"revealing something unexpected inside\"",
+    "explanation": "The unexpected item is a small gift hidden in the toy's compartment, intended as a surprise."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "ideas": [
+   {
+    "situation": "A kid is excited to find a note in his lunchbox every day.",
+    "first_guess": "The notes are from his parents, giving him encouragement or reminders.",
+    "truth": "The notes are from his older sibling, who is secretly helping him with a school project."
+   },
+   {
+    "situation": "A kid is thrilled when his toy breaks.",
+    "first_guess": "He didn't like the toy and wanted a new one.",
+    "truth": "The broken toy reveals a hidden compartment with a surprise gift inside."
+   },
+   {
+    "situation": "A kid is happy when he loses a game.",
+    "first_guess": "He is a good sport and enjoys playing regardless of winning or losing.",
+    "truth": "Losing the game means he gets to choose the next activity, which he prefers."
+   }
+  ],
+  "chosen": 2,
+  "choice_reason": "The twist of a hidden compartment in a broken toy is intriguing and offers a clear misdirection, as the initial assumption is that the toy breaking is a negative event. It also provides a logical and satisfying explanation for the kid's happiness.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The toy car had a hidden compartment with a gift inside.",
+    "hint": "What might be inside the toy that could make him happy?",
+    "ask": "What was inside the toy car?"
+   },
+   {
+    "id": 2,
+    "fact": "The uncle placed the gift there as a surprise.",
+    "hint": "Who might have put something inside the toy?",
+    "ask": "Who put the gift inside the toy?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "2 key facts, scenario 14 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 81% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle unopened-letter at 0.39 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 1/2 key facts ([1]): “The boy discovers that the toy car contains a hidden compartment with a small treasure or a surprise toy inside, which makes him happy despite the car being broken.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-ice-cream-surprise",
+  "title": "The Ice Cream Surprise",
+  "difficulty": "easy",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "kid",
+  "examples": [
+   "plastic-plant",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A child is happy when their ice cream falls on the ground.",
+  "solution": "A child accidentally drops their ice cream cone on the ground. Instead of being upset, the child is happy because the vendor gives them a larger ice cream cone as a replacement.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The child is upset because they lost their ice cream.",
+  "background": "A child and their parent are at an ice cream stand in a park on a sunny day.",
+  "events": "The child accidentally drops their ice cream cone on the ground. The vendor, seeing this, offers the child a larger ice cream cone as a replacement, which makes the child happy.",
+  "motive": "The vendor wants to make the child happy and maintain good customer service, while the child is delighted to receive a larger ice cream.",
+  "clue_explanations": [
+   {
+    "detail": "A child is happy",
+    "explanation": "The child is happy because they receive a larger ice cream as a replacement."
+   },
+   {
+    "detail": "when their ice cream falls on the ground",
+    "explanation": "The ice cream falling leads to the vendor giving the child a larger replacement, which is why the child is happy."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "drafts": [
+   {
+    "scenario": "A kid is excited to see a large pile of leaves in the backyard, even though it's not autumn yet.",
+    "problems": [
+     "The scenario does not contain a clear contradiction or curiosity-inducing element.",
+     "The scenario can be interpreted in a way that the story did not intend, such as the kid wanting to jump into the leaves for fun.",
+     "The first obvious guess (jumping into the leaves) is too strong and not sufficiently misleading.",
+     "The scenario does not hint at the treasure hunt or the involvement of the parents, making the solution feel disconnected.",
+     "The timeline and setting are not clearly established, as the scenario does not explain why there is a pile of leaves if it's not autumn."
+    ]
+   },
+   {
+    "scenario": "A child is happy when their ice cream falls on the ground.",
+    "problems": [
+     "None"
+    ]
+   }
+  ],
+  "ideas": [
+   {
+    "situation": "A kid is thrilled when their favorite toy is taken away by their parent.",
+    "first_guess": "The parent is punishing the child by taking away the toy.",
+    "truth": "The toy is being repaired or upgraded, which the child is excited about."
+   },
+   {
+    "situation": "A child is excited to see a large pile of leaves in the backyard, even though it's not autumn yet.",
+    "first_guess": "The child wants to jump into the leaves for fun.",
+    "truth": "The pile of leaves hides a clue for a treasure hunt set up by their parents."
+   },
+   {
+    "situation": "A child is happy when their ice cream falls on the ground.",
+    "first_guess": "The child is upset because they lost their ice cream.",
+    "truth": "The child is happy because they were given a larger ice cream as a replacement by a kind vendor."
+   }
+  ],
+  "chosen": 3,
+  "choice_reason": "This idea presents a clear contradiction: a child being happy about losing their ice cream. It also allows for a simple, everyday twist that is easy to understand and guessable with the right questions.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The child accidentally drops their ice cream cone.",
+    "hint": "What happens to the ice cream before the child is happy?",
+    "ask": "What happens to the ice cream?"
+   },
+   {
+    "id": 2,
+    "fact": "The vendor gives the child a larger ice cream as a replacement.",
+    "hint": "Why might the child receive something better after the ice cream falls?",
+    "ask": "What does the vendor do after the ice cream falls?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "2 key facts, scenario 12 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 71% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle winter-van at 0.38 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/2 key facts: “The child is happy because they were given a new ice cream cone by a parent or caregiver after the first one fell, or they enjoy the mess and the opportunity to play with the melted ice cream.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-broken-robot",
+  "title": "The Broken Robot",
+  "difficulty": "easy",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v7, retrieval)",
+  "theme": "kid",
+  "examples": [
+   "plastic-plant",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A child is excited when their toy robot stops working, and they eagerly run to their parent.",
+  "solution": "The child is excited when their toy robot stops working because they love fixing things with their parent. It's a bonding activity they both enjoy, and the child looks forward to the time spent together repairing the toy.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The child is happy because they will get a new toy.",
+  "background": "A child and their parent enjoy spending time together fixing broken toys.",
+  "events": "The child's toy robot stops working, and instead of being upset, the child is excited because they know this means they will spend time fixing it with their parent.",
+  "motive": "The child loves the process of fixing things with their parent, as it is a bonding activity they both enjoy.",
+  "clue_explanations": [
+   {
+    "detail": "A child is excited when their toy robot stops working.",
+    "explanation": "The child is excited because they enjoy fixing things with their parent, not because they want a new toy."
+   },
+   {
+    "detail": "They eagerly run to their parent.",
+    "explanation": "The child runs to their parent because they look forward to the time spent together fixing the toy."
+   }
+  ],
+  "revision_problems": [
+   "None"
+  ],
+  "drafts": [
+   {
+    "scenario": "A child is excited to see a rainbow in the sky, even though it's not raining.",
+    "problems": [
+     "The scenario does not present a clear contradiction; rainbows can appear without rain due to other factors like mist or contrails.",
+     "The first obvious guess (the child is fascinated by the rainbow) is too close to the truth, making the puzzle less challenging.",
+     "The explanation of the rainbow's appearance due to contrails is not a common or well-known phenomenon, which may confuse players.",
+     "The timeline and logic of associating a rainbow with a specific flight path and time of day is not clearly established.",
+     "The scenario lacks a strong surface contradiction to engage players."
+    ]
+   },
+   {
+    "scenario": "A child is excited when their toy robot stops working, and they eagerly run to their parent.",
+    "problems": [
+     "None"
+    ]
+   }
+  ],
+  "ideas": [
+   {
+    "situation": "A child is thrilled when their kite gets stuck in a tree.",
+    "first_guess": "The child is happy because they enjoy climbing trees to retrieve it.",
+    "truth": "The child is thrilled because the kite was a gift from a friend who promised to help retrieve it, giving them more time together."
+   },
+   {
+    "situation": "A child is excited when their toy robot stops working.",
+    "first_guess": "The child is excited because they can now get a new toy.",
+    "truth": "The child is excited because they enjoy fixing things with their parent, and this gives them a chance to spend time together."
+   },
+   {
+    "situation": "A child is happy when their sandcastle is washed away by the tide.",
+    "first_guess": "The child is happy because they enjoy building new sandcastles.",
+    "truth": "The child is happy because they buried a time capsule under the sandcastle, and the tide washing it away means they can now retrieve it."
+   }
+  ],
+  "chosen": 2,
+  "choice_reason": "This idea has a clear surface contradiction: a child being happy when a toy breaks is unexpected. The truth involves a relatable and heartwarming twist about spending quality time with a parent, which is a common and understandable motive.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The child loves fixing things with their parent.",
+    "hint": "Why might the child be happy about a broken toy?",
+    "ask": "What does the child enjoy doing with their parent?"
+   },
+   {
+    "id": 2,
+    "fact": "Fixing the toy is a bonding activity.",
+    "hint": "What might the child and parent do together when a toy breaks?",
+    "ask": "Why does the child run to their parent when the toy breaks?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "2 key facts, scenario 17 words"
+   },
+   {
+    "check": "overlap",
+    "ok": true,
+    "detail": "solution 65% new words (at least 65%)"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle plastic-plant at 0.32 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/2 key facts: “The child is excited because they believe the toy robot can be fixed or replaced, and they want to share their enthusiasm with their parent about the possibility of getting a new toy.”"
+   },
+   {
+    "check": "self-check",
+    "ok": true,
+    "detail": "no problem found"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
  }
 ]

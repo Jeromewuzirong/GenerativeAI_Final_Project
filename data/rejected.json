@@ -1,0 +1,401 @@
+[
+ {
+  "id": "ai-the-unread-newspaper",
+  "title": "The Unread Newspaper",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v2, retrieval)",
+  "theme": "everyday life",
+  "examples": [
+   "plastic-plant",
+   "late-bus",
+   "uneaten-dinner"
+  ],
+  "scenario": "Every morning, a man buys a newspaper but never reads it. He doesn't even take it home, yet he continues this routine daily.",
+  "solution": "The man buys the newspaper to support the local newsstand owner, who is a friend going through financial difficulties. He leaves the newspaper at the stand for other customers to read, ensuring it doesn't go to waste.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The man buys the newspaper to support the newsstand owner.",
+    "hint": "His purchase is more about helping someone than reading the news.",
+    "ask": "Why does he buy the newspaper if he doesn't read it?"
+   },
+   {
+    "id": 2,
+    "fact": "The newsstand owner is a friend in financial difficulty.",
+    "hint": "Consider the relationship between the man and the newsstand owner.",
+    "ask": "What is the relationship between the man and the newsstand owner?"
+   },
+   {
+    "id": 3,
+    "fact": "He leaves the newspaper for others to read.",
+    "hint": "The newspaper serves a purpose even if he doesn't read it.",
+    "ask": "What happens to the newspaper after he buys it?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 23 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle same-book at 0.52 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "passes the rubric"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-silent-bark",
+  "title": "The Silent Bark",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v3, retrieval)",
+  "theme": "dog",
+  "examples": [
+   "quiet-gate",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A woman hears her dog barking loudly in the middle of the night, but when she checks outside, there's nothing there. She smiles and goes back to bed.",
+  "solution": "The dog is barking at a recording of its own bark, which the woman set up to play at night to deter potential intruders. The recording is triggered by a motion sensor inside the house, not outside.",
+  "misleading_assumption": "The dog is barking at something outside.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The barking is a recording, not the dog itself.",
+    "hint": "The dog might not be making the noise itself.",
+    "ask": "Is the dog actually barking?"
+   },
+   {
+    "id": 2,
+    "fact": "The recording is triggered by a motion sensor inside the house.",
+    "hint": "The noise starts because of something inside, not outside.",
+    "ask": "What triggers the barking sound?"
+   },
+   {
+    "id": 3,
+    "fact": "The woman set up the recording to deter intruders.",
+    "hint": "Why might someone want barking at night without a real threat?",
+    "ask": "Why did the woman set up the barking sound?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 28 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.60 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/3 key facts: “The woman knows that her dog often barks at nothing, possibly due to its instincts or imagination, and she finds it amusing rather than concerning, so she feels comfortable going back to sleep.”"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "passes the rubric"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-silent-cat",
+  "title": "The Silent Cat",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v3, retrieval)",
+  "theme": "cat",
+  "examples": [
+   "quiet-gate",
+   "plastic-plant",
+   "winter-van"
+  ],
+  "scenario": "A woman is puzzled when her cat stops meowing at the door every morning, yet she still finds paw prints on the windowsill.",
+  "solution": "The cat had passed away, but the woman had a robotic cat that mimicked her real cat's behavior. The paw prints were from the robotic cat, which was programmed to walk to the windowsill every morning, but it did not meow because its sound function was broken.",
+  "misleading_assumption": "The cat is alive and well.",
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The cat had passed away.",
+    "hint": "Why might the cat not be meowing anymore?",
+    "ask": "What happened to the cat?"
+   },
+   {
+    "id": 2,
+    "fact": "The woman has a robotic cat.",
+    "hint": "Could something else be making the paw prints?",
+    "ask": "What is leaving the paw prints?"
+   },
+   {
+    "id": 3,
+    "fact": "The robotic cat's sound function is broken.",
+    "hint": "Why might the robotic cat not make any noise?",
+    "ask": "Why doesn't the robotic cat meow?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 23 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.41 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/3 key facts: “The cat has found a way to escape through a window instead of meowing at the door, which is why it no longer meows but still leaves paw prints on the windowsill.”"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "passes the rubric"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-unfamiliar-visitor",
+  "title": "The Unfamiliar Visitor",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v5, retrieval)",
+  "theme": "dog",
+  "examples": [
+   "quiet-gate",
+   "locked-diary",
+   "winter-van"
+  ],
+  "scenario": "A man is surprised when his dog barks loudly at a visitor. The visitor is someone the man expected the dog to recognize.",
+  "solution": "The dog barks at the man's brother because it doesn't recognize him after many years. The man is surprised because he thought the dog would remember his brother.",
+  "misdirection": "identity",
+  "misleading_assumption": "The dog is barking at a stranger.",
+  "background": "A man lives in a suburban neighborhood with his dog, who is very protective of the house. The dog usually barks at strangers who come near the property.",
+  "events": "One day, the man's brother, who the dog hasn't seen in years, comes to visit. The dog barks loudly at the brother, not recognizing him. The man is surprised by the barking because he expected the dog to remember his brother.",
+  "motive": "The dog barks because it doesn't recognize the brother, who has changed significantly in appearance since the last time the dog saw him.",
+  "clue_explanations": [
+   {
+    "detail": "\"A man is surprised when his dog barks loudly at a visitor.\"",
+    "explanation": "The man is surprised because he expected the dog to recognize the visitor."
+   },
+   {
+    "detail": "\"The visitor is someone the man expected the dog to recognize.\"",
+    "explanation": "The visitor is the man's brother, who the dog hasn't seen in years and doesn't recognize."
+   }
+  ],
+  "revision_problems": [
+   "The scenario is clear and intriguing, but the surface contradiction is weak because the dog's behavior is not inherently surprising given the background provided.",
+   "The first obvious guess (the dog doesn't recognize the visitor) is actually the correct answer, making the puzzle too easy.",
+   "The background and events are complete, but the motive is too straightforward and doesn't add depth to the puzzle.",
+   "The logic of the dog's behavior is sound, but the man's surprise is not well justified given the dog's usual behavior.",
+   "The puzzle lacks a strong 'of course!' moment because the solution is too predictable."
+  ],
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The visitor is the man's brother.",
+    "hint": "The visitor is someone close to the man.",
+    "ask": "Who is the visitor?"
+   },
+   {
+    "id": 2,
+    "fact": "The dog doesn't recognize the brother due to changes in appearance.",
+    "hint": "The dog hasn't seen the visitor in a long time.",
+    "ask": "Why doesn't the dog recognize the visitor?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "2 key facts, scenario 23 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.55 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 1/2 key facts ([2]): “The visitor is actually a person the dog has seen before, but they have changed their appearance significantly, such as wearing a hat or different clothing, which confused the dog and caused it to bark.”"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.35/5 (logic 5, fun 4, twist 3, fairness 5, concise 5); aha"
+   }
+  ]
+ },
+ {
+  "id": "ai-the-morning-meows",
+  "title": "The Morning Meows",
+  "difficulty": "medium",
+  "rating": "mild",
+  "source": "AI-generated (gpt-4o, generate_v5, retrieval)",
+  "theme": "cat",
+  "examples": [
+   "quiet-gate",
+   "plastic-plant",
+   "winter-van"
+  ],
+  "scenario": "Every morning, a woman hears her cat meowing loudly, yet when she checks the food bowl, it's always full, even though the automatic feeder is broken.",
+  "solution": "The cat meows every morning because the automatic feeder is broken. The neighbor hears the meowing and feeds the cat through the window, which is why the cat is still well-fed despite the malfunction.",
+  "misdirection": "behaviour",
+  "misleading_assumption": "The cat is being fed by its owner.",
+  "background": "A woman lives alone with her cat in a small apartment. She has a busy work schedule and often leaves early in the morning.",
+  "events": "The woman sets up an automatic feeder to ensure her cat is fed while she is away. However, the feeder malfunctions and doesn't dispense food. The cat, hungry, starts meowing loudly every morning, which prompts the neighbor to feed it through the window.",
+  "motive": "The neighbor loves animals and doesn't want the cat to go hungry, so they take it upon themselves to feed the cat when they hear it meowing.",
+  "clue_explanations": [
+   {
+    "detail": "\"Every morning, a woman hears her cat meowing loudly\"",
+    "explanation": "The cat meows because the automatic feeder is not working, and it is hungry."
+   },
+   {
+    "detail": "\"when she checks the food bowl, it's always full\"",
+    "explanation": "The neighbor feeds the cat through the window, so the bowl remains full despite the feeder malfunction."
+   },
+   {
+    "detail": "\"even though the automatic feeder is broken\"",
+    "explanation": "This indicates that the cat is not being fed by the feeder, hinting at another source of food."
+   }
+  ],
+  "revision_problems": [
+   "The scenario does not clearly present a contradiction. The cat meowing and the bowl being full can be seen as unrelated without context.",
+   "The scenario can be interpreted in a way that doesn't lead to the intended story, such as assuming the cat is just vocal.",
+   "The solution relies on an assumption that the neighbor can hear the cat and has access to feed it through the window, which is not clearly hinted at in the scenario.",
+   "The timeline and actions of the neighbor are not clearly explained, such as how they consistently hear the cat and have access to feed it.",
+   "The scenario does not hint at the automatic feeder being broken, which is crucial to the story."
+  ],
+  "key_facts": [
+   {
+    "id": 1,
+    "fact": "The automatic feeder is broken and doesn't dispense food.",
+    "hint": "Why might the cat be meowing if the bowl is full?",
+    "ask": "Why is the cat meowing every morning?"
+   },
+   {
+    "id": 2,
+    "fact": "The neighbor feeds the cat through the window.",
+    "hint": "Who else might be feeding the cat?",
+    "ask": "How is the cat being fed if the feeder is broken?"
+   },
+   {
+    "id": 3,
+    "fact": "The neighbor hears the cat meowing and decides to help.",
+    "hint": "Is there anyone else who might hear the cat?",
+    "ask": "Who hears the cat meowing?"
+   }
+  ],
+  "checks": [
+   {
+    "check": "form",
+    "ok": true,
+    "detail": "3 key facts, scenario 26 words"
+   },
+   {
+    "check": "safety",
+    "ok": true,
+    "detail": "nothing flagged"
+   },
+   {
+    "check": "novelty",
+    "ok": true,
+    "detail": "closest bank puzzle quiet-gate at 0.47 (limit 0.75)"
+   },
+   {
+    "check": "consistency",
+    "ok": true,
+    "detail": "the solution states every key fact"
+   },
+   {
+    "check": "answerable",
+    "ok": true,
+    "detail": "the host answers Yes to every key fact"
+   },
+   {
+    "check": "not obvious",
+    "ok": true,
+    "detail": "a first guess gets 0/3 key facts: “The woman is unaware that her cat is actually meowing at something else, such as wanting attention or to go outside, rather than being hungry.”"
+   },
+   {
+    "check": "review",
+    "ok": true,
+    "detail": "score 4.55/5 (logic 5, fun 4, twist 4, fairness 5, concise 5); aha"
+   }
+  ]
+ }
+]

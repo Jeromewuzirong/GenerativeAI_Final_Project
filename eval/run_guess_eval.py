@@ -4,10 +4,10 @@ Usage (from the final_project folder):
     python -m eval.run_guess_eval
 
 The cheap model guesses each puzzle from its scenario alone; our judge scores the guess. A puzzle fails when the
-guess already has half its key facts (puzzlehost.generate.too_obvious). Cases:
+guess already has more than half its key facts (puzzlehost.generate.too_obvious). Cases:
 - the mild bank puzzles, hand-checked, which should pass. Caveat: some are classics the model may have read, so a
   bank puzzle can fail because it is famous, not because it is obvious;
-- the puzzles generated in earlier runs (eval/results/*generate*.jsonl and rejected_by_reading.json), with my
+- the puzzles generated in earlier runs (eval/results/*generate*.jsonl and data/rejected.json), with my
   reading of each from prompts/CHANGELOG.md: "no twist" ones should fail, the two I would keep should pass.
 """
 
@@ -30,7 +30,7 @@ def generated_cases() -> list[dict]:
     seen, out = set(), []
     files = sorted((HERE / "results").glob("*generate*.jsonl"))
     puzzles = [json.loads(l)["puzzle"] for f in files for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-    rejected = HERE / "results" / "rejected_by_reading.json"
+    rejected = HERE.parent / "data" / "rejected.json"
     if rejected.exists():
         puzzles += json.loads(rejected.read_text(encoding="utf-8"))
     for p in puzzles:

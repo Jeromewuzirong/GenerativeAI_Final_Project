@@ -46,8 +46,10 @@ before `streamlit run app.py`. Answers are then canned placeholders.
    missing, it lists a guiding question for each one (`[?]`, for example "How could the pianist tell, without any
    sound?"); ask the host about them and submit again.
 6. **Make a new puzzle** (optional): open **Create a new puzzle (AI, experimental)** in the sidebar, type a theme such
-   as "a lighthouse" and press **Generate**. The puzzle is checked automatically and starts if it passes (about 10,000
-   tokens; not available in offline mode).
+   as "a lighthouse" and press **Generate**. The puzzle is checked automatically; a rejected try is replaced by a new
+   story at once, up to 4 tries, and the first puzzle that passes is saved and started. The sidebar lists each rejected
+   try and why (about 12,000 tokens and up to a minute per try; about half the tries pass; not available in offline
+   mode). Pressing **Generate** again with the same theme writes a different puzzle.
 
 **Screen brightness** in the sidebar dims the page.
 
@@ -62,8 +64,9 @@ before `streamlit run app.py`. Answers are then canned placeholders.
 | `puzzlehost/judge.py` | Per-key-fact judge for the final explanation |
 | `puzzlehost/puzzles.py` | Puzzle loading and prompt filling |
 | `puzzlehost/similar.py` | Spots a question the player already asked (embeddings + a word check) |
-| `puzzlehost/generate.py` | New puzzles: retrieve similar bank puzzles (RAG), generate, then seven checks |
+| `puzzlehost/generate.py` | New puzzles: retrieve similar bank puzzles (RAG), generate, then nine checks |
 | `data/generated.json` | AI-generated puzzles that passed every check, with their check results |
+| `data/rejected.json` | Generated puzzles that passed every check but were removed after reading; never saved again |
 | `data/puzzles.json` | Puzzle bank: scenario, solution, key facts with hints and guiding questions (`ask`), difficulty, rating, source |
 | `prompts/` | Versioned prompts and `CHANGELOG.md` |
 | `eval/host_cases.jsonl` | Hand-labeled host questions |
@@ -86,18 +89,22 @@ before `streamlit run app.py`. Answers are then canned placeholders.
 - Hints come from the puzzle bank, not from the model, so they cost nothing and cannot leak more than intended.
 - A repeated question is caught before the host call: about 10 embedding tokens instead of about 1,700 (and no call at
   all when the words are identical). Embeddings are cached per text.
-- The generator runs its cheap checks (form, moderation, novelty) first and skips the costly ones if those fail.
+- The generator runs its cheap checks (form, overlap, moderation, novelty) first and skips the costly ones if those
+  fail; form and overlap also run on each draft before the self-check, so a draft that fails them is rewritten without
+  a self-check call.
 
 ## Status
 
 - Host prompts `host_v1`–`host_v4` evaluated; scores and reasons in `prompts/CHANGELOG.md` and `experiments.csv`.
-- Repeated-question check (embeddings) and puzzle generation (RAG + seven checks, experimental) added and evaluated.
-- Eval sets: 30 basic + 52 hard host questions, 44 judge explanations, held-out sets for 13 later puzzles, 58 question pairs, 22 generation themes. Judge prompts `judge_v1`–`judge_v6` evaluated; the default is `judge_v5` on the strong model. The score is +1 per key fact stated; claims that contradict the solution are shown but cost nothing. Labels were drafted with AI help; disputed ones were reviewed in `eval/label_review.csv`.
+- Repeated-question check (embeddings) and puzzle generation (RAG + nine checks, experimental) added and evaluated.
+  Generator prompts `generate_v1`–`generate_v7` evaluated; the default is `generate_v7` with one feedback round and the
+  `revise_v1` self-check as a gate, and the app retries up to 4 times per press.
+- Eval sets: 30 basic + 52 hard host questions, 44 judge explanations, held-out sets for 13 later puzzles, 58 question pairs, 38 generation themes. Judge prompts `judge_v1`–`judge_v6` evaluated; the default is `judge_v5` on the strong model. The score is +1 per key fact stated; claims that contradict the solution are shown but cost nothing. Labels were drafted with AI help; disputed ones were reviewed in `eval/label_review.csv`.
 
 ## How it was built
 
 The full record is in [`prompts/CHANGELOG.md`](prompts/CHANGELOG.md) (every prompt version, its score and why it was
-kept or dropped), [`experiments.csv`](experiments.csv) (all 37 evaluation runs with tokens) and `eval/results/`
+kept or dropped), [`experiments.csv`](experiments.csv) (all 53 evaluation runs with tokens) and `eval/results/`
 (every model output). This section tells the story in order.
 
 ### 1. The design
@@ -180,9 +187,10 @@ and its answer and offers **Ask anyway**.
 ### 7. New puzzles with retrieval (RAG) and a checker
 
 "Create a new puzzle" takes a theme, retrieves the 3 most similar bank puzzles by embedding similarity, and gives them
-to gpt-4o as examples. A puzzle is saved only if it passes seven checks: form, safety (moderation model), novelty
+to gpt-4o as examples. A puzzle is saved only if it passes nine checks: form, overlap (the solution must be mostly words the scenario
+does not use, and no key fact may share more than half its words with the scenario), safety (moderation model), novelty
 (not a near copy of a bank puzzle), consistency (our own judge finds every key fact in its own solution), answerable
-(our own host confirms every key fact), not obvious (added later, below) and a rubric review by a second model call.
+(our own host confirms every key fact), not obvious and a self-check (both added later, below), and a rubric review by a second model call.
 
 This part is honest about failing. The first five checks passed 15 of 16 puzzles, but reading them, five were broken
 or unsuitable (for example "walking backwards leaves no footprints"). The review check, added after that, rejected
@@ -194,7 +202,35 @@ Two later changes target the main weakness, puzzles with no twist. A **"not obvi
 the answer from the scenario alone and our judge scores the guess; if it already has most key facts, the puzzle is
 rejected. And **generate_v3**, which makes the model write down the reader's wrong assumption before the scenario.
 On 8 new themes each version passed every check for 7 puzzles, but by my reading v3 gave 3 puzzles worth keeping and
-v2 gave 1. Still a small sample, so the generator stays experimental.
+v2 gave 1. Still a small sample, so the generator stays experimental. The check also has a blind spot,
+seen in play: a puzzle whose answer makes no sense is also impossible to guess, so it passes ("The Silent Bark",
+removed from the game; details in CHANGELOG). After a generated robot-cat puzzle, generate_v4
+added the rule that answers use only everyday things; on 8 more themes it made no measurable difference, and showed
+that the remaining weak puzzles are flat rather than strange. Last, generate_v5 followed a turtle-soup
+creation guide in full (story before scenario, an explanation for every clue, a self-check and rewrite step, and the
+guide's 5-dimension scoring as reviewer). It kept 1 puzzle of 8, no better than v4: the self-check listed problems but left them in, and
+the numeric scoring passed almost everything. It was kept as the base for later versions, because a coherent story
+with every detail explained matters more than a strange scenario, and the game follows one stated method for writing puzzles.
+The weakness was that its self-check found the right problems and then rewrote
+the puzzle without fixing them. Asked the same five steps as pass/fail, the model passed everything; asked to list
+what to fix, it named the real problems. So that list became a gate: any problem rejects the puzzle. On 8 held-out
+themes it let 2 through (1 good, 1 weak) and stopped 6 weak ones; about one try in four passes. It also rejects
+some sound puzzles on small suggestions ("could be more concise"); asking the model to mark each problem "must fix"
+or "could improve" (revise_v3) did not help: it wrote one "must fix" problem for every check of every draft, even
+when the line said the check held, and passed none of the same 16 themes. Copying the guide word for word
+(generate_v6) did worse than v5: its own self-check praised every draft and changed 15 of 16 scenarios not at all,
+and the 5 puzzles its star rating passed were all weak (one was again a robot cat).
+
+generate_v7, the default, keeps v5's story-first method and adds what these tries taught: the model first writes
+three ideas, each with the first guess a player would make, and picks the one whose truth is furthest from it; the
+scenario must state a contradiction, not just something unusual; a list of materials that are not everyday (robots,
+invisible ink, film crews, secret tests); and guiding questions that must not contain the fact's words. A draft
+that fails the free code checks or whose self-check lists a problem is sent back once with its problems (the guide's
+"point out the problem and ask again"), and a new overlap check stops solutions that mostly repeat the scenario.
+On the same 16 themes 8 pass, against 4 with v5: by my reading 2 good (lights turned off after a call about a
+meteor shower; a cat staring at a blank wall, watching the reflection of a bird feeder), 2 acceptable and 4 weak (a
+rare weed grown for a project, a teacher frowning at the wrong piece). About one try in two passes, about 12,000
+tokens per try, so the app tries again by itself, up to 4 times per press. None of the 16 used a robot, a special device or a staged event.
 
 ### 8. Responsible AI
 

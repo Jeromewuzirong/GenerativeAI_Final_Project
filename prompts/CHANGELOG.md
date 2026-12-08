@@ -21,6 +21,14 @@ details are in `experiments.csv` and `eval/results/`.
 | generate_v2 | Same as generate_v1, plus rule 5 asks for a short guiding question per key fact ("ask") that names the part of the story without the answer; examples show their questions | The verdict now shows guiding questions for missing facts, so generated puzzles need them too | Not re-evaluated: the rest of the prompt is unchanged. The form check rejects an ask that is not a question or that contains every content word of the fact | - |
 | guess_v1 | "Not obvious" check: gpt-4o-mini guesses the explanation from the scenario alone, our judge (judge_v5) scores the guess; the puzzle fails if the guess has more than half the key facts | Generated puzzles whose answer is the first idea anyone has (chess resign, buying a paper to help the seller) passed every check | Bank (good puzzles) rejected 4/19; earlier generated "no twist" puzzles caught 2/4; the 2 I would keep both pass | - |
 | generate_v3 | v2 plus: plan the reader's wrong assumption and the hidden fact first (a schema field before the scenario); the solution must not be the first explanation people think of; no key facts that are unguessable details | Reading generated puzzles: no twist, arbitrary extra facts | 8 fresh themes: 7/8 pass all checks (v2 also 7/8); by my reading 3 worth keeping vs 1 for v2 | - |
+| generate_v4 | v3 plus, in rule 3: only everyday objects, places and situations every player knows; no special devices, rare technology, robots, secret programs or expert knowledge | "The Silent Cat" rested on a robot cat, which is not an everyday thing, so it is not material for a lateral thinking puzzle | 8 new themes: 7/8 pass all checks (v3 5/8); by my reading 1–2 worth keeping, the same as v3 | - |
+| generate_v5 + revise_v1 | The whole method of a turtle-soup creation guide: choose one of five misdirections, write background, events and motive and the solution before the scenario, cut the scenario from the story, explain every scenario detail; then a second call runs the guide's five-step self-check and rewrites the puzzle | v4 puzzles were flat; try a complete method instead of single rules | Same 8 themes: 5/8 pass; by my reading 1 worth keeping (v4: 1–2) | - |
+| review_v2 | The guide's five weighted dimensions (logic 30%, fun 25%, twist 20%, fairness 15%, concise 10%) scored 1–5, its "of course!" vs "what?" test, and suitability; pass at 3 stars with logic at least 3 | Use the guide's own quality bar as the reviewer | Far more lenient than review_v1: passed 7/7 v4 puzzles that reached it, mostly 4.35–4.75/5, with logic 5 and fairness 5 almost every time | - |
+| revise_v2 | The same five-step self-check as a gate: pass/fail per step, no rewrite, any failed step rejects | revise_v1 listed real problems but its rewrite kept them | Passed 6/6 drafts that reached it, including the private signal it called "a clever twist": asked to judge, the model approves | - |
+| self-check gate (revise_v1 list) | No new prompt: revise_v1's list of problems ("find what to fix") is the gate; any problem it names rejects the puzzle, and its rewrite is not used | Asked to find problems to fix, the model named the real ones; asked pass/fail, it passed them | Tuning themes: 2/8 pass, both acceptable. Held-out 8 themes: 2/8 pass, 1 good and 1 weak; the 6 it rejected were all weak | - |
+| revise_v3 | The five-step self-check without a rewrite; each problem marked "must_fix" or "could_improve", and only "must_fix" rejects | revise_v1's gate rejected a sound puzzle (an owner in costume the dog barks at) on suggestions such as "could be more concise" | 0/16 pass on the 16 themes revise_v1 was tested on, and 0/8 on 8 more: every problem marked "must_fix", one for each of the first four checks; the 4 that revise_v1 passed were all rejected | - |
+| generate_v6 | The creation guide copied as it is (its method, techniques, examples, notes and full logic checklist; runs 48 to 51 used the original Chinese text, and `generate_v6.md` holds an English translation of it); a first scenario, the guide's 5-step self-check, then the final scenario; no bank examples | To see whether following the guide word for word does better than generate_v5's own wording | Without our gate 5/16 pass (review_v2 4.55 to 4.75), all weak by my reading; with the revise_v1 gate 0/16. The in-call self-check praised every draft and left 15 of 16 scenarios unchanged | - |
+| generate_v7 + feedback + overlap check | v5's story-first fields after three ideas (situation, first guess, truth) and a choice; a stated contradiction; a list of materials that are not everyday; guiding questions without the fact's words. A draft failing the code checks or revise_v1 is written again once with its problems. New overlap check | v5 passed 4/16; v6 showed what goes wrong without these rules (robot cat, guiding questions that state the fact, solutions that repeat the scenario) | 8/16 pass: 2 good, 2 acceptable, 4 weak by my reading; about 12,000 tokens per try | - |
 
 ## Hard case set (`eval/host_cases_hard.jsonl`, 52 cases)
 
@@ -402,7 +410,7 @@ a schema and example format per version.
 A puzzle generated in play, "The Unread Newspaper" (a man buys a paper every day and leaves it at the stand: he is
 helping a friend who runs it), passed all six checks. It has no twist (helping the seller is the first thing anyone
 thinks of), its "friend" fact cannot be guessed, and leaving the paper at the stand for others to read would cost the
-friend a sale. It was removed from the game and kept in `eval/results/rejected_by_reading.json`. Two changes:
+friend a sale. It was removed from the game and kept in `data/rejected.json`. Two changes:
 
 **1. A "not obvious" check (`guess_v1`).** The cheap model reads only the scenario and writes the explanation most
 people would think of first; our judge scores that guess against the key facts. If the first guess already has the
@@ -447,6 +455,180 @@ and colours) and missed the lifeguard.
 **Decision.** generate_v3 is the default and the "not obvious" check is on (about 10,000 tokens per puzzle in all).
 Eight themes and one reader are too few to call this a proven improvement; it is a better direction. The generator
 stays experimental.
+
+**A puzzle from play that the "not obvious" check let through.** With generate_v3 and the theme "dog", the generator
+wrote "The Silent Bark": a woman hears her dog barking at night, finds nothing outside, smiles and goes back to bed;
+the answer is a recording of the dog's bark, set up by her to deter intruders and triggered by a motion sensor inside
+the house. It passed all seven checks, and the first guess got 0/3 key facts. Reading it, it does not make sense: the
+solution says the dog barks at the recording while the first key fact says the barking is the recording; nothing
+inside the house moves at night; she set the device up herself, so she has no reason to go and look; and her smile is
+never explained. It is hard to guess because it is incoherent, not because it is clever. **The "not obvious" check
+rewards any answer nobody can guess, so it cannot tell a twist from nonsense**; only the reviewer's "explains" and
+"fair" criteria stand against that, and they passed it. The puzzle was removed from the game and kept in
+`data/rejected.json`. The other puzzle generated in the same session, "The Missed Train" (a
+retired man arrives every morning just as his old train leaves, to watch it and remember his working days), holds
+together and stays in the game.
+
+**The same theme gave the same puzzle.** After "The Silent Bark" was removed, pressing Generate with "dog" again
+brought it straight back, and it was saved five times: the request was identical, so the cache (and temperature 0)
+returned the same puzzle, which passed the same checks. Two fixes in code, with no change to generate_v3.md:
+- the request now lists the scenarios already written for the theme (saved, removed, or failed in this session; at
+  most 5) inside `<already_written>` tags and asks for a different story. With no earlier puzzles the request is
+  unchanged, so the evaluation runs above still come from the cache. "dog" then gave a new puzzle, "The Barking Alarm";
+- a puzzle whose scenario is already in `data/generated.json` or `data/rejected.json` is never saved again, and its
+  costly checks are skipped.
+The five copies were removed.
+
+**A second puzzle from play removed: "The Silent Cat"** (theme "cat"). A woman's cat stops meowing at the door every
+morning, yet there are still paw prints on the windowsill; the answer is that the cat has died and a robotic cat,
+programmed to walk to the windowsill and with a broken sound function, left the prints. It passed all seven checks.
+Reading it: both the scenario and the answer are abstract, and the answer rests on a robot cat, which is not an
+everyday thing. A lateral thinking puzzle has to be built from things every player knows, so that the answer can be
+reached by asking; an unusual device cannot be the material, and it breaks the generator's own rule of "one ordinary,
+real-world explanation". A pet's death is also a poor fit for a mild puzzle. The reviewer's "explains" and
+"fair" criteria passed it, the same weakness as "The Silent Bark". Moved to `data/rejected.json`.
+
+**generate_v4: everyday things only.** Rule 3 now says the answer may use only everyday objects, places and situations
+that every player knows, and names what is out: special devices, rare technology, robots, secret programs, expert
+knowledge. ("Robots" comes straight from "The Silent Cat", so that word is fitted to one case.) Run on 8 new themes
+(a cat, a dog, a kitchen, a garden, a school bus, a phone call, a rainy day, a birthday cake), one version after the
+other, so each token count is its own (v3 80,348, v4 78,845):
+
+| | Pass all checks | Worth keeping (my reading) |
+| --- | --- | --- |
+| generate_v3 | 5/8 | 2 (the dog barking at a neighbour's ultrasonic pest repeller; the school bus on a driver-training run) |
+| generate_v4 | 7/8 | 1–2 (the same school bus; the display cake, a real practice but close to obvious) |
+
+Neither run used an unusual device, so the rule had nothing to remove; for four themes the two versions wrote the
+same or almost the same puzzle. What both runs show is the opposite failure: answers that are ordinary but flat ("the
+garden is indoor plants", "the walk is under covered walkways", "the chef is a kitchen designer"). The "not obvious"
+check also turned out to be noisy: the cake and rain puzzles are almost the same in both versions and got the same
+first guess, yet the guess scored 2/3 and 2/2 against v3's key facts and 1/3 and 1/2 against v4's, only because the
+facts were worded differently. So v4's higher pass rate is mostly obvious puzzles getting through, not better ones.
+
+**Decision.** generate_v4 is the default: the rule states what a lateral thinking puzzle needs, and it cost nothing in
+quality here. The measured result is no change.
+
+**generate_v5: following a turtle-soup creation guide in full.** A Chinese guide to writing these puzzles (a "skill"
+for AI assistants) gives a complete method, rewritten here in English: pick one of five kinds of misdirection
+(perspective, time, identity, place, behaviour); write the true story first (background, events, a motive for every
+action) and only then cut the scenario from it; explain every detail of the scenario; then self-check in five steps
+(read the scenario aloud, reason backwards as a player, check the story is complete, check time, place, people and
+information for gaps, ask whether the reveal gives "of course!" or "what?") and fix what is found. v5 does all of this:
+the schema puts solution before scenario and adds `clue_explanations`, and a second strong-model call (`revise_v1`)
+lists the problems and writes a corrected puzzle. The guide's scoring became `review_v2`. Same 8 themes as v4
+(75,605 tokens; rescoring v4's cached puzzles with review_v2 cost 6,373):
+
+| | Pass all checks | Worth keeping (my reading) |
+| --- | --- | --- |
+| generate_v4 + review_v1 | 7/8 | 1–2 |
+| generate_v4 + review_v2 | 7/8 (review_v2 passed all 7 it saw) | 1–2 |
+| generate_v5 + review_v2 | 5/8 | 1 (a birthday cake that only the guest of honour eats: the party is for a dog) |
+
+What reading the v5 puzzles showed:
+- **The self-check finds problems but does not fix them.** revise_v1 listed 1 to 6 problems per puzzle. For the cat
+  puzzle it wrote that the answer (the client's voice sounds like the woman's ex-partner) "is not hinted at in the
+  scenario", and the corrected puzzle kept exactly that answer. The umbrella puzzle kept a private signal between two
+  people, the "private arrangement" failure the rules name.
+- **Writing the story first made the scenarios less strange.** "Neighbours are puzzled by his choice of flowers"
+  (marigolds keep pests away) or "the bus stops at a community centre" (the road was flooded) are not puzzling. The
+  story is coherent, but cutting it down left no contradiction to work on.
+- **review_v2 is the most lenient reviewer so far.** Scoring 1–5 per dimension gave logic 5 and fairness 5 to nearly
+  every puzzle, including the ex-partner voice and the private signal; the weighted total was 4.35–4.75 for most. The
+  one puzzle it rejected (2.90) was also the weakest by reading. A model grading on a numeric scale gave high marks;
+  review_v1's pass/fail questions were at least sometimes strict.
+
+**Result.** Followed in full, the guide's method did not make better puzzles than single rules, and its scoring made
+a weaker filter.
+
+**Decision.** generate_v5 with revise_v1 and review_v2 is the default. A scenario that is not strange is acceptable:
+what matters is a coherent story in which every detail is explained, which is what the guide's method is built for,
+and the game should follow one stated method for writing puzzles rather than a set of rules collected from failures.
+The other checks stay in front of the reviewer (form, safety, novelty, consistency, answerable, not obvious).
+generate_v1 to v4 and review_v1 stay in `prompts/` with their schemas, so every earlier run can be repeated
+(`python -m eval.run_generate_eval --prompt generate_v4 --review review_v1`).
+
+**Why v5 felt worse in play, and the self-check as a gate.** Two puzzles generated in play after the switch were
+weak: a dog that does not recognise the owner's brother after many years (the first guess is the answer), and a cat
+fed through the window by a neighbour (nothing hints at the neighbour). Both were removed (`data/rejected.json`).
+revise_v1's list of problems had already said exactly this ("the first obvious guess ... is actually the correct
+answer"; "the solution relies on ... the neighbor ... which is not clearly hinted at"), but its rewrite kept the
+puzzle, and review_v2 then scored it 4.35 to 4.55 with "aha". The diagnosis was right and nothing acted on it.
+
+- **revise_v2 (check only, pass/fail per step)** was the first try at a gate. On the same 8 themes it passed all 6
+  drafts that reached it (40,338 tokens). For the umbrella puzzle its "play" reason was "the use of an umbrella as a
+  signal is a clever twist", the same private signal revise_v1 had listed as a problem. **The same checklist gives
+  opposite answers depending on the question: asked to find what to fix, the model finds problems; asked whether the
+  puzzle passes, it approves.**
+- **revise_v1's list as the gate**: keep the call, ignore the rewrite, and reject the puzzle if the list names any
+  problem ("None" counts as no problem). On the same 8 themes, all from the cache (0 new tokens), 2 drafts pass: the
+  dog's birthday cake (good) and marigolds planted to keep pests away (plain but sound). Every puzzle I had judged
+  weak was stopped. This rule was chosen after seeing these 8, so it was tested on 8 more themes never used (a
+  bicycle, a wedding ring, a grocery list, a snowstorm, a piano lesson, a parking lot, a fishing trip, a letter;
+  112,451 tokens): 2 pass, a charity ride paid per kilometre where one cyclist rides in circles (good) and a jeweller
+  who forgot to take off a sample ring (weak); the 6 stopped were all weak (an indoor snowstorm made with fans, a son
+  who reads instead of fishing, a letter opened by mistake). One limit seen: for one kitchen draft revise_v1 listed
+  strengths as "problems", which would reject a good puzzle; that draft failed an earlier check anyway.
+- **revise_v3 (check only, each problem marked "must_fix" or "could_improve")** was tried after a sound puzzle
+  generated in play (a dog barks at its owner, who is in costume) was rejected by revise_v1 on suggestions only:
+  "could be more concise", "could hint more at the costume". Only "must_fix" would reject. On the same 16 themes
+  (cached drafts, 14,494 tokens) it passed none, including the 4 that revise_v1 passed (marigolds, the birthday cake,
+  the charity ride, the sample ring), and none of 8 more themes (a library, an airport, ...; 83,446 tokens). It never
+  used "could_improve", and for every draft it wrote one "must_fix" problem for each of the first four checks, even
+  when the line itself says the check holds: "The first obvious guess is that the dog stopped barking because
+  something happened to it, which is not the solution." Asked for a problem per check, the model writes one per
+  check; labelling severity did not separate real problems from suggestions. revise_v1 stays the gate.
+- **generate_v6 (the creation guide copied as it is)**: the guide's own text (the runs used the original Chinese; the file is an English
+  translation of it), with only its two steps the game
+  cannot do replaced (asking the player for a genre: the game uses everyday, medium, logic-only; saving a Markdown
+  file: the JSON fields, in the guide's order). Following its own advice, the model writes a first scenario, runs the
+  guide's 5-step quick self-check, then writes the final scenario. On the same 16 themes (176,164 tokens in all):
+  - as the guide intends, with its own self-check and its star rating (review_v2): 5/16 pass, scored 3.60 to 4.75
+    with "aha". By my reading all 5 are weak: a cat that stops moving because it is a robot (not an everyday
+    thing), a dog that stops because it is a guide dog (nothing hints the man is blind), a bus stopping for a
+    mobile maths class, a cake that is a model of the solar system, and a town preparing for a snowstorm a film
+    crew is faking without telling anyone;
+  - with the revise_v1 gate: 0/16; it named the problems above for each of the 5;
+  - the guide's self-check, run by the model on what it had just written, praised every draft ("concise and
+    intriguing, with a clear surface contradiction") and left 15 of 16 scenarios unchanged;
+  - 9 of 16 failed the form check because a guiding question gives its fact away (the guide has no rule for
+    them), and one was flagged by moderation.
+  The guide's checks are the right checks; what decides the result is who asks them and how. The same model
+  checking its own puzzle approves it, as revise_v2 did; a separate call asked what to fix finds the problems.
+  generate_v5 with the revise_v1 gate stays the default.
+
+**generate_v7: v5 with what v5 and v6 taught, a feedback round and an overlap check.** Of the 24 v5 drafts that
+failed (runs 43 to 45), 15 were stopped by the self-check, and its most common line was that the scenario has no
+real contradiction, then that the answer is the first guess, then that a key fact has no hint. v7 changes:
+- three ideas first, each with the first guess a player would make and the truth, then a choice (the guide's
+  "ask for several options");
+- the scenario must state a contradiction ("She lost the race and was delighted"), not just something unusual;
+- a list of what is not everyday: robots or robotic pets, special devices or chemicals such as invisible ink, film
+  crews or staged events, secret tests, pranks, someone who misunderstands basic science;
+- guiding questions without the fact's own words, with a good and a bad example;
+- feedback: a draft that fails the form or overlap rule, or whose revise_v1 list names a problem, is sent back once
+  with the draft and its problems, and written again (the guide's "point out the problem and ask again");
+- a new overlap check after form: the solution must be at least 65% words the scenario does not use (every bank
+  puzzle is at least 69%, the median 81%; generated solutions went as low as 46%), and no key fact may share more
+  than half its words with the scenario (one bank fact, in two-pairs, does).
+
+Result on the same 16 themes (187,789 tokens; 12 of 16 needed the second draft): 8 pass, against 4 for v5.
+Reading them: good, the call about a meteor shower after which the lights go off, and the cat staring at a blank
+wall that watches a bird feeder's reflection; acceptable, the dog that barks at the doorbell but not at the
+mailman who brings treats, and the picnic in a snowstorm held in a greenhouse; weak, a rare weed grown for a
+project, an empty school bus collecting donations, a teacher who frowns because the wrong piece was played, and a
+fish disqualified for a borrowed rod. Of the 8 stopped, the overlap check stopped 3, the self-check 4 and the form
+check 1. None of the 16 used a robot, a special device or a staged event.
+
+**Decision.** generate_v7 with feedback is the default. It passes twice as often, so about half the presses give a
+puzzle, and per try it gives slightly more puzzles worth keeping (good or acceptable) than v5: 4 of 16 against 3 of 16. The weak ones that
+pass are flat rather than broken: the feedback round teaches the draft to answer the self-check's objections, so
+the gate is easier to pass than before.
+
+**Decision.** The self-check gate on revise_v1's list is on, in front of review_v2, with generate_v5 drafts (no
+rewrite). Of 16 themes, 4 puzzles got through and 3 of them are worth keeping, against 1 to 2 of 7 to 8 before: fewer
+puzzles pass, but far fewer weak ones reach the player. The cost is more tries: about 14,000 tokens per try, and about
+one try in four passes.
 
 ## Notes
 
